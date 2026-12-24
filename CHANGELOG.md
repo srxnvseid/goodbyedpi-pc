@@ -2,6 +2,10 @@
 
 Installers are under [Releases](https://github.com/srxnvseid/goodbyedpi-pc/releases).
 
+## 0.1.2 (2026-12-25)
+
+- Updates download many times faster on networks where GitHub is slow: the file comes in 8 parts at once. A dropped part goes on where it stopped
+
 ## 0.1.1 (2026-12-25)
 
 - The installer puts an icon on the desktop. Untick it during the installation if you do not want one
