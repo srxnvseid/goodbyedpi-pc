@@ -1,0 +1,70 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Prepare
+        run: |
+          python -m pip install --quiet -e ".[dev,build]"
+          gcc --version; cmake --version; ninja --version
+      - name: Test the engine
+        run: |
+          cmake -S engine -B engine/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc
+          cmake --build engine/build
+          ctest --test-dir engine/build -j 5 --output-on-failure
+      - name: Test the app
+        run: python -m pytest -q
+      - name: Every mode, without the driver
+        run: python tests/live_engine.py
+      - name: Build the installer
+        run: packaging/build.ps1 -Python python
+      - name: Install, use, crash, update and uninstall
+        run: packaging/test-installed.ps1 -Python python
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: |
+            dist/GoodbyeDPI-PC-Setup-*.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: dist
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test -f "dist/GoodbyeDPI-PC-Setup-$version.exe"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          { cat "$notes"; echo; echo "SHA-256: \`$(cut -d' ' -f1 dist/SHA256SUMS.txt)\`"; } > notes.md
+          gh release create "$GITHUB_REF_NAME" "dist/GoodbyeDPI-PC-Setup-$version.exe" dist/SHA256SUMS.txt \
+            --title "GoodbyeDPI PC $version" --notes-file notes.md
