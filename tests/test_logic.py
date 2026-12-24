@@ -5,10 +5,10 @@ from goodbyedpi_pc.files import Settings
 
 
 def test_defaults_are_the_android_ones(settings):
-    assert settings.get("bypass_mode") == "auto"
-    assert settings.get("encrypted_dns") and settings.get("ipv6") and settings.get("announcements")
-    assert settings.get("dns_server") == "yandex"
-    assert not settings.get("include_prereleases")
+    android = dict(bypass_mode="auto", encrypted_dns=True, dns_server="yandex", ipv6=True, auto_update_check=True,
+                   announcements=True, include_prereleases=False, host_split=True, tlsrec=True, disorder=True,
+                   split_pos=2, fake_on=True, fake_ttl=8)
+    assert {k: settings.get(k) for k in android} == android
 
 
 def test_settings_survive_a_restart_and_a_damaged_file(settings, home):
@@ -85,12 +85,3 @@ def test_dns_messages():
     short = dns.fit(m, 40)
     assert short[2] & 2 and short[6:12] == bytes(6) and dns.question_end(short) == len(short)
     assert dns.fit(m, 512) == m
-
-
-def test_defaults_are_those_of_android():
-    from goodbyedpi_pc.files import DEFAULTS
-
-    android = dict(bypass_mode="auto", encrypted_dns=True, dns_server="yandex", ipv6=True, auto_update_check=True,
-                   announcements=True, include_prereleases=False, host_split=True, tlsrec=True, disorder=True,
-                   split_pos=2, fake_on=True, fake_ttl=8)
-    assert {k: DEFAULTS[k] for k in android} == android

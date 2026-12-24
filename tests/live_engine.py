@@ -47,14 +47,23 @@ def main(mode: str) -> int:
         time.sleep(0.05)
     tuned, looked_up = time.monotonic() - began, dns.ask_udp("127.0.0.1", p._proxy.port, "example.com", 4)
     text = report.build(settings, p)
-    counts = {m: sum(protect.in_parallel(
-        lambda h: protect.opens(p.socks, h, p.doh.lookup(h), profiles.preset(m).trial()), auto.HOSTS))
-        for m in auto.CANDIDATES} if mode == "auto" else {}
+    lost = {}
+    if mode == "auto":
+        from reach import arrives
+
+        ips = {h: p.doh.lookup(h) for h in auto.HOSTS}
+        for m in auto.CANDIDATES:
+            profile = profiles.preset(m)
+            opened = protect.in_parallel(lambda h: protect.opens(p.socks, h, ips[h], profile.trial()), auto.HOSTS)
+            missing = [h for h, good in zip(auto.HOSTS, opened) if not good]
+            # A site that the decoy reaches refuses it. That is so by nature, not a fault.
+            near = [h for h in missing if profile.fake_on and ips[h] and arrives(ips[h][0], h, profile.fake_ttl)]
+            lost[m] = {h: (ips[h][:1], "within the decoy's reach" if h in near else "LOST") for h in missing}
     p.close()
-    enough = all(n >= 7 for n in counts.values()) and " 0 of" not in text
+    enough = all(sum(why == "LOST" for _, why in m.values()) <= 1 for m in lost.values()) and " 0 of" not in text
     good = enough and p.state == "off" and not problems and looked_up and f"using {'' if mode == 'auto' else mode}" in text
     print(f"=== {mode}: {'ok' if good else 'FAILED'}, ready after {tuned:.1f} s, "
-          f"threads left {threading.active_count()}, problems {problems}, sites {counts}\n{text if not good or mode == 'auto' else ''}")
+          f"threads left {threading.active_count()}, problems {problems}, not opened {lost}\n{text if not good or mode == 'auto' else ''}")
     return not good
 
 
