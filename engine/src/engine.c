@@ -207,6 +207,8 @@ void engine_command(char *line, char *reply, size_t cap) {
         if (e) {
             snprintf(reply, cap, "error %lu", e);
         }
+    } else if (IS("stop")) {
+        engine_shutdown();
     } else if (IS("profile")) {
         struct engine_profile p = read_profile(line);
         relay_set_profile(&p);

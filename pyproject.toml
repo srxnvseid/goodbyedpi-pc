@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "goodbyedpi-pc"
+dynamic = ["version"]
+description = "Opens blocked sites on Windows. The desktop version of GoodbyeDPI for Android, based on GoodbyeDPI by ValdikSS."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Said Sarukhanov" }]
+requires-python = ">=3.11"
+dependencies = ["PySide6-Essentials>=6.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6.20"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app/goodbyedpi_pc"]
+
+[tool.hatch.version]
+path = "app/goodbyedpi_pc/__init__.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app"]
