@@ -128,6 +128,8 @@ class OneWindow(QObject):
             socket.waitForDisconnected(20_000)
 
     def first(self) -> bool:
+        # Windows lets only the program the person just opened come to the front; pass that on
+        ctypes.windll.user32.AllowSetForegroundWindow(-1)
         socket = QLocalSocket()
         socket.connectToServer(self._name)
         if socket.waitForConnected(500):

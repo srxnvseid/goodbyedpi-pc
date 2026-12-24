@@ -5,6 +5,7 @@ Installers are under [Releases](https://github.com/srxnvseid/goodbyedpi-pc/relea
 ## 0.1.1 (2026-12-25)
 
 - The installer puts an icon on the desktop. Untick it during the installation if you do not want one
+- Opening the app again while it runs brings its window to the front. It could open behind other windows
 
 ## 0.1.0 (2026-12-25)
 
