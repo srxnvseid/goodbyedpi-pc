@@ -85,6 +85,66 @@ def test_download_is_checked(github, settings, memory):
     assert not installer.path.exists()
 
 
+@pytest.fixture
+def big(github, monkeypatch):
+    """A release in parts, on the web server of this PC."""
+    monkeypatch.setattr(updates, "PAUSE", 0)
+    r, base = updates.Release("v0.2.0"), "/releases/download/v0.2.0/"
+    github.data = bytes(range(251)) * 4001
+    github.pages[base + r.file] = 200, github.data
+    github.pages[base + "SHA256SUMS.txt"] = 200, f"{hashlib.sha256(github.data).hexdigest()}  {r.file}\n".encode()
+
+    def get(progress=lambda *_: None, cancel=None):
+        installer = updates.Updates(None, FakeMemory()).download(r, progress, cancel or threading.Event())
+        installer.close()
+        return installer.path.read_bytes()
+
+    github.get = get
+    return github
+
+
+class FakeMemory:
+    def get(self, _, default=None):
+        return default
+
+
+def test_parts_are_joined(big):
+    seen = []
+    assert big.get(lambda *a: seen.append(a)) == big.data
+    assert len(big.parts) == updates.PARTS + 1  # one more to learn the size
+    assert seen[-1] == (len(big.data), len(big.data)) and seen == sorted(seen)
+
+
+def test_a_dropped_part_goes_on(big):
+    big.drops = 5
+    assert big.get() == big.data
+    assert len(big.parts) == updates.PARTS + 1 + 5
+
+
+def test_a_server_without_parts(big):
+    big.ranges = False
+    assert big.get() == big.data and not big.parts
+
+
+def test_a_lost_download(big, home):
+    big.drops = 10_000
+    path = next(p for p in big.pages if p.endswith(".exe"))
+
+    def gone(size, _):
+        big.pages[path] = 503, b""
+
+    with pytest.raises(updates.UpdateError, match="error_network"):
+        big.get(gone)
+    assert not list((home / "updates").glob("*.exe"))
+
+
+def test_cancel_in_the_middle(big, home):
+    stop = threading.Event()
+    with pytest.raises(updates.Cancelled):
+        big.get(lambda *_: stop.set(), stop)
+    assert not list((home / "updates").glob("*.exe"))
+
+
 def message(**more):
     return json.dumps({"id": 5, "title": {"az": "Salam", "en": "Hello"}, "text": {"az": "Mətn"},
                        "url": "https://example.com", "expires_at": int(time.time()) + 100} | more)

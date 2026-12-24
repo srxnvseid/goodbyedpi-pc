@@ -14,6 +14,7 @@ import urllib.error
 import urllib.parse
 from ctypes import wintypes
 from dataclasses import dataclass
+from http.client import HTTPException
 from pathlib import Path
 
 from . import __version__, net
@@ -25,6 +26,7 @@ API = f"https://api.github.com/repos/{REPO}/releases?per_page=30"
 FEED = f"{PAGE}.atom"
 CHECKSUMS = "SHA256SUMS.txt"
 MAX_SHOWN, MAX_SIZE = 20, 300_000_000
+PARTS, TRIES, PAUSE = 8, 4, 1  # the pause is in seconds and grows with every try
 
 BACKGROUND_S = 15 * 60  # without protection
 PROTECTED_S = 5 * 60  # while protection is on
@@ -146,6 +148,102 @@ def can_install() -> bool:
     return bool(getattr(sys, "frozen", False)) and (Path(sys.executable).parent / "unins000.exe").exists()
 
 
+def _write(out, block: bytes) -> None:
+    try:
+        out.write(block)
+    except OSError as exc:
+        raise UpdateError("error_storage") from exc
+
+
+def _fetch(url: str, path: Path, progress, cancelled: threading.Event) -> None:
+    """GitHub can be slow for one connection, so the file comes in several parts at once."""
+    with net.open_url(url, {"Range": "bytes=0-0"}, timeout=30) as response:
+        whole = re.fullmatch(r"bytes 0-0/(\d+)", response.headers.get("Content-Range") or "")
+        size = int(whole[1] if whole else response.headers.get("Content-Length") or 0)
+        if size > MAX_SIZE:
+            raise UpdateError("error_checksum")
+        try:
+            with open(path, "wb") as out:
+                out.truncate(size)
+        except OSError as exc:
+            raise UpdateError("error_storage") from exc
+        if not whole:  # the server only sends the file in one piece
+            _read_whole(response, path, size, progress, cancelled)
+            return
+
+    stop, lock, done, problems = threading.Event(), threading.Lock(), 0, []
+    step = -(-size // PARTS)
+
+    def add(count: int) -> None:
+        nonlocal done
+        with lock:
+            done += count
+            progress(done, size)
+
+    def run(first: int) -> None:
+        try:
+            _read_part(url, path, first, min(first + step, size) - 1, add, lambda: stop.is_set() or cancelled.is_set())
+        except Exception as exc:
+            problems.append(exc)
+            stop.set()
+
+    # daemon threads, so that quitting never waits for a download
+    threads = [threading.Thread(target=run, args=(first,), daemon=True) for first in range(0, size, step or 1)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    if cancelled.is_set():
+        raise Cancelled
+    if problems:
+        raise problems[0]
+
+
+def _read_whole(response, path: Path, total: int, progress, cancelled: threading.Event) -> None:
+    size = 0
+    with open(path, "wb") as out:
+        while block := response.read1(1 << 18):
+            if cancelled.is_set():
+                raise Cancelled
+            size += len(block)
+            if size > MAX_SIZE:
+                raise UpdateError("error_checksum")
+            _write(out, block)
+            progress(size, total)
+    if total and size != total:
+        raise UpdateError("error_network")
+
+
+def _read_part(url: str, path: Path, first: int, last: int, add, stopped) -> None:
+    """One piece of the file. After a dropped connection it goes on from the last byte."""
+    at, tries = first, 0
+    with open(path, "r+b") as out:
+        out.seek(at)
+        while at <= last:
+            try:
+                with net.open_url(url, {"Range": f"bytes={at}-{last}"}, timeout=15) as response:
+                    if not (response.headers.get("Content-Range") or "").startswith(f"bytes {at}-"):
+                        raise OSError("not the part that was asked for")
+                    while at <= last:
+                        if stopped():
+                            return
+                        block = response.read1(min(1 << 16, last - at + 1))
+                        if not block:
+                            raise OSError("the connection was closed early")
+                        _write(out, block)
+                        at, tries = at + len(block), 0
+                        add(len(block))
+            except (OSError, HTTPException):
+                tries += 1
+                if tries == TRIES:
+                    raise
+                end = time.monotonic() + tries * PAUSE
+                while time.monotonic() < end:
+                    if stopped():
+                        return
+                    time.sleep(0.05)
+
+
 class Updates:
     """Blocking; the window calls it from other threads."""
 
@@ -227,28 +325,9 @@ class Updates:
         if not expected:
             raise UpdateError("sha_missing")
         try:
-            with net.open_url(release.asset(release.file), timeout=30) as response:
-                total, size = int(response.headers.get("Content-Length") or release.size), 0
-                try:
-                    out = open(target, "wb")
-                except OSError as exc:
-                    raise UpdateError("error_storage") from exc
-                with out:
-                    while block := response.read(1 << 18):
-                        if cancelled.is_set():
-                            raise Cancelled
-                        size += len(block)
-                        if size > MAX_SIZE:
-                            raise UpdateError("error_checksum")
-                        try:
-                            out.write(block)
-                        except OSError as exc:
-                            raise UpdateError("error_storage") from exc
-                        progress(size, total)
-            if total and size != total:
-                raise UpdateError("error_network")
+            _fetch(release.asset(release.file), target, progress, cancelled)
             return Installer(target, expected)
-        except OSError as exc:
+        except (OSError, HTTPException) as exc:
             target.unlink(missing_ok=True)
             raise UpdateError("error_network") from exc
         except (Cancelled, UpdateError):
