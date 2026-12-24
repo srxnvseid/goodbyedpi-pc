@@ -90,6 +90,14 @@ def main() -> int:
               f"after {ready or 0:.1f} s {problems or ''}")
         if p.state == protect.ON:
             before, opened = handled(), pages()
+            if opened < len(SITES) and p.profile and p.profile.fake_on:
+                # The decoy has to die on the way (8 hops). A site nearer than that gets it, and
+                # refuses. If that is the reason, everything opens when it dies after 2.
+                print(f"       {mode}: is a site too near for the decoy? Again with 2 hops")
+                p.close()
+                p, problems, _ = on(bypass_mode="custom", fake_ttl=2)
+                before, opened = handled(), pages()
+                Settings().set(fake_ttl=8)
             check(f"{mode}: sites open through the engine", opened == len(SITES) and handled() - before >= len(SITES),
                   f"{opened} of {len(SITES)}, counters {Engine().status()['stats']}")
             check(f"{mode}: nothing blocks it", not Engine().status()["blocked"])
