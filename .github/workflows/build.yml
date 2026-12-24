@@ -33,6 +33,8 @@ jobs:
         run: python -m pytest -q
       - name: Every mode, without the driver
         run: python tests/live_engine.py
+      - name: The decoy, without the driver
+        run: python tests/live_decoy.py
       - name: Build the installer
         run: packaging/build.ps1 -Python python
       - name: Install, use, crash, update and uninstall

@@ -23,6 +23,7 @@ from goodbyedpi_pc.pipe import Engine, EngineError  # noqa: E402
 
 SITES = ("www.google.com", "www.wikipedia.org", "github.com", "www.cloudflare.com")
 failed = 0
+lost: dict[str, str] = {}  # site: address, of the pages that did not open
 
 
 def check(name: str, good, detail="") -> None:
@@ -33,16 +34,32 @@ def check(name: str, good, detail="") -> None:
 
 def page(host: str) -> bool:
     """Like any other program: Windows looks the name up and opens the connection."""
+    address = ""
     try:
-        with tls(socket.create_connection((host, 443), 8), host) as conn:
+        sock = socket.create_connection((host, 443), 8)
+        address = sock.getpeername()[0]
+        with tls(sock, host) as conn:
             conn.sendall(f"HEAD / HTTP/1.1\r\nHost: {host}\r\nConnection: close\r\n\r\n".encode())
             return conn.recv(5) == b"HTTP/"
     except OSError as exc:
-        print("      ", host, type(exc).__name__, exc)
+        print("      ", host, address, type(exc).__name__, exc)
+        lost[host] = address
         return False
 
 
+def hops_to(address: str) -> int:
+    """The smallest hop limit that gets an answer, up to the decoy's 8. Otherwise 99."""
+    def answers(hops: int) -> bool:
+        with socket.socket() as s:
+            s.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, hops)
+            s.settimeout(1.5)
+            return s.connect_ex((address, 443)) == 0
+
+    return next((n for n, good in zip(range(1, 9), protect.in_parallel(answers, range(1, 9))) if good), 99)
+
+
 def pages() -> int:
+    lost.clear()
     subprocess.run(["ipconfig", "/flushdns"], capture_output=True)
     return sum(protect.in_parallel(page, SITES))
 
@@ -90,17 +107,16 @@ def main() -> int:
               f"after {ready or 0:.1f} s {problems or ''}")
         if p.state == protect.ON:
             before, opened = handled(), pages()
-            if opened < len(SITES) and p.profile and p.profile.fake_on:
-                # The decoy has to die on the way (8 hops). A site nearer than that gets it, and
-                # refuses. If that is the reason, everything opens when it dies after 2.
-                print(f"       {mode}: is a site too near for the decoy? Again with 2 hops")
-                p.close()
-                p, problems, _ = on(bypass_mode="custom", fake_ttl=2)
-                before, opened = handled(), pages()
-                Settings().set(fake_ttl=8)
-            check(f"{mode}: sites open through the engine", opened == len(SITES) and handled() - before >= len(SITES),
-                  f"{opened} of {len(SITES)}, counters {Engine().status()['stats']}")
+            through, stats, missing = handled() - before, Engine().status()["stats"], dict(lost)
+            decoy = p.profile and p.profile.fake_on
             check(f"{mode}: nothing blocks it", not Engine().status()["blocked"])
+            p.close()
+            # The decoy has to die on the way. A site nearer than its 8 hops gets it and refuses:
+            # GitHub's own computers are that near to some of GitHub's addresses.
+            near = {h: hops_to(a) for h, a in missing.items() if a} if decoy else {}
+            check(f"{mode}: sites open through the engine",
+                  through >= len(SITES) and all(near.get(h, 99) <= 8 for h in missing),
+                  f"{opened} of {len(SITES)}, hops to the lost ones {near}, counters {stats}")
         p.close()
         check(f"{mode}: off", p.state == protect.OFF and not service.running(service.NAME) and pages() == len(SITES))
 
