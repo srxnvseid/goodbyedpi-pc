@@ -85,3 +85,12 @@ def test_dns_messages():
     short = dns.fit(m, 40)
     assert short[2] & 2 and short[6:12] == bytes(6) and dns.question_end(short) == len(short)
     assert dns.fit(m, 512) == m
+
+
+def test_defaults_are_those_of_android():
+    from goodbyedpi_pc.files import DEFAULTS
+
+    android = dict(bypass_mode="auto", encrypted_dns=True, dns_server="yandex", ipv6=True, auto_update_check=True,
+                   announcements=True, include_prereleases=False, host_split=True, tlsrec=True, disorder=True,
+                   split_pos=2, fake_on=True, fake_ttl=8)
+    assert {k: DEFAULTS[k] for k in android} == android
