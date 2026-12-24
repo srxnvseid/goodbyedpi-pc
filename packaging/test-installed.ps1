@@ -15,7 +15,9 @@ function Check($name, $good, $detail = '') {
     "$(if ($good) { 'ok    ' } else { 'FAILED' }) $name $detail"
 }
 function Install($arguments) {
-    $p = Start-Process $setup "/SILENT /SUPPRESSMSGBOXES /NORESTART /LOG=$root\build\setup.log $arguments" -Wait -PassThru
+    $p = Start-Process $setup "/SILENT /SUPPRESSMSGBOXES /NORESTART /LOG=$root\build\setup.log $arguments" -PassThru
+    $null = $p.Handle  # or the exit code is lost
+    if (-not $p.WaitForExit(120000)) { return 'too slow' }  # -Wait would also wait for the app it starts
     $p.ExitCode
 }
 function Get-App { Get-Process GoodbyeDPI-PC -ErrorAction SilentlyContinue }
