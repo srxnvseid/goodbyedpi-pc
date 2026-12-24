@@ -42,7 +42,8 @@ en.ServiceFailed=The engine could not be installed, so protection will not work.
 ru.ServiceFailed=Не удалось установить движок, защита не будет работать. Перезагрузите компьютер и установите программу снова.
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+; ticked by default. It was "desktopicon", unticked, and Windows would remember that for people who already have the app
+Name: "desktop"; Description: "{cm:CreateDesktopIcon}"
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\_internal"
@@ -54,7 +55,7 @@ Source: "..\dist\GoodbyeDPI-PC\engine\WinDivert64.sys"; DestDir: "{app}\engine";
 
 [Icons]
 Name: "{autoprograms}\{#Name}"; Filename: "{app}\{#Exe}"; AppUserModelID: "{#AppUserId}"
-Name: "{autodesktop}\{#Name}"; Filename: "{app}\{#Exe}"; Tasks: desktopicon; AppUserModelID: "{#AppUserId}"
+Name: "{autodesktop}\{#Name}"; Filename: "{app}\{#Exe}"; Tasks: desktop; AppUserModelID: "{#AppUserId}"
 
 [Run]
 Filename: "{app}\{#Exe}"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowait postinstall skipifsilent runasoriginaluser

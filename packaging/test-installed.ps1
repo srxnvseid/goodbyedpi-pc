@@ -28,6 +28,8 @@ function Wait-For($what, $seconds = 20) {
 function Test-Internet { try { (Invoke-WebRequest https://www.wikipedia.org -UseBasicParsing -TimeoutSec 15).StatusCode -eq 200 } catch { $false } }
 
 Check 'install' ((Install '') -eq 0)
+$icon = Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'GoodbyeDPI PC.lnk'
+Check 'desktop icon' (Test-Path $icon)
 Check 'service, stopped' ((Get-Service GoodbyeDPI-PC).Status -eq 'Stopped')
 Check 'service path is quoted' ((Get-CimInstance Win32_Service -Filter "Name='GoodbyeDPI-PC'").PathName -eq "`"$app\engine\goodbyedpi-engine.exe`"")
 Check 'people may start it' ((sc.exe sdshow GoodbyeDPI-PC) -match 'CCLCSWRPWPLOCRRC;;;IU')
@@ -61,6 +63,7 @@ Check '--quit ends the app' (Wait-For { -not (Get-App) })
 
 Start-Process "$app\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
 Check 'uninstall: files' (Wait-For { -not (Test-Path "$app\GoodbyeDPI-PC.exe") })
+Check 'uninstall: desktop icon' (-not (Test-Path $icon))
 Check 'uninstall: service' (-not (Get-Service GoodbyeDPI-PC -ErrorAction SilentlyContinue))
 Check 'uninstall: driver' (-not (Get-Service WinDivert -ErrorAction SilentlyContinue))
 Check 'uninstall: firewall rule' (-not (Get-NetFirewallRule -DisplayName 'GoodbyeDPI PC' -ErrorAction SilentlyContinue))
