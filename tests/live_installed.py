@@ -20,6 +20,7 @@ from goodbyedpi_pc import log, protect, service  # noqa: E402
 from goodbyedpi_pc.files import Memory, Settings  # noqa: E402
 from goodbyedpi_pc.net import tls  # noqa: E402
 from goodbyedpi_pc.pipe import Engine, EngineError  # noqa: E402
+from reach import arrives  # noqa: E402
 
 SITES = ("www.google.com", "www.wikipedia.org", "github.com", "www.cloudflare.com")
 failed = 0
@@ -45,17 +46,6 @@ def page(host: str) -> bool:
         print("      ", host, address, type(exc).__name__, exc)
         lost[host] = address
         return False
-
-
-def hops_to(address: str) -> int:
-    """The smallest hop limit that gets an answer, up to the decoy's 8. Otherwise 99."""
-    def answers(hops: int) -> bool:
-        with socket.socket() as s:
-            s.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, hops)
-            s.settimeout(1.5)
-            return s.connect_ex((address, 443)) == 0
-
-    return next((n for n, good in zip(range(1, 9), protect.in_parallel(answers, range(1, 9))) if good), 99)
 
 
 def pages() -> int:
@@ -108,15 +98,15 @@ def main() -> int:
         if p.state == protect.ON:
             before, opened = handled(), pages()
             through, stats, missing = handled() - before, Engine().status()["stats"], dict(lost)
-            decoy = p.profile and p.profile.fake_on
+            decoy, hops = p.profile.fake_on, p.profile.fake_ttl
             check(f"{mode}: nothing blocks it", not Engine().status()["blocked"])
             p.close()
-            # The decoy has to die on the way. A site nearer than its 8 hops gets it and refuses:
-            # GitHub's own computers are that near to some of GitHub's addresses.
-            near = {h: hops_to(a) for h, a in missing.items() if a} if decoy else {}
+            # The decoy has to die on the way. GitHub's own computers share a network with some of
+            # GitHub's addresses that lets it through; there the site gets it and refuses.
+            near = [h for h, a in missing.items() if a and arrives(a, h, hops)] if decoy else []
             check(f"{mode}: sites open through the engine",
-                  through >= len(SITES) and all(near.get(h, 99) <= 8 for h in missing),
-                  f"{opened} of {len(SITES)}, hops to the lost ones {near}, counters {stats}")
+                  through >= len(SITES) and set(missing) <= set(near),
+                  f"{opened} of {len(SITES)}, within the decoy's reach {near}, counters {stats}")
         p.close()
         check(f"{mode}: off", p.state == protect.OFF and not service.running(service.NAME) and pages() == len(SITES))
 

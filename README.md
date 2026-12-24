@@ -56,7 +56,7 @@ Try another mode in **Settings → Connection**. It is used at once.
 | **Custom** | Your own values, under Advanced |
 
 If some sites cannot be found at all, choose another **backup DNS server**. If an app is slow, use Auto or Fast, or add it to
-**Apps without protection**. If a site near you fails only in Standard or Classic, choose Custom and a fake packet TTL of 5 or 6. If nothing helps, open **Settings → Advanced → Diagnostic report**, read it, and add it to an
+**Apps without protection**. If nothing helps, open **Settings → Advanced → Diagnostic report**, read it, and add it to an
 [issue](https://github.com/srxnvseid/goodbyedpi-pc/issues). It lists no sites, apps or addresses.
 
 ## Differences from Android

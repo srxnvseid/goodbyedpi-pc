@@ -56,7 +56,7 @@ Quraşdırıcı hələ imzalanmadığı üçün Windows "Windows protected your 
 | **Fərdi** | Əlavə ayarlardakı öz dəyərləriniz |
 
 Bəzi saytlar ümumiyyətlə tapılmırsa, başqa **ehtiyat DNS serveri** seçin. Proqram yavaşdırsa, Avto və ya Sürətli rejimi seçin,
-yaxud onu **Qorumasız tətbiqlər** siyahısına əlavə edin. Yaxınlıqdakı sayt yalnız Standart və ya Klassik rejimdə açılmırsa, Fərdi rejimi seçib saxta paketin TTL dəyərini 5 və ya 6 edin. Heç nə kömək etmirsə, **Ayarlar → Əlavə ayarlar → Diaqnostika hesabatı**
+yaxud onu **Qorumasız tətbiqlər** siyahısına əlavə edin. Heç nə kömək etmirsə, **Ayarlar → Əlavə ayarlar → Diaqnostika hesabatı**
 açın, oxuyun və [issue](https://github.com/srxnvseid/goodbyedpi-pc/issues) yazıb əlavə edin. Orada saytlar, proqramlar və ünvanlar yoxdur.
 
 ## Android-dən fərqləri

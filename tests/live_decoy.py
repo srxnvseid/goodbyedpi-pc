@@ -1,6 +1,6 @@
 """Does the decoy ever reach a site it must not reach? python tests/live_decoy.py
 
-A site is within reach when a plain connection with the same hop limit gets an answer; there
+A site is within reach when it answers a plain connection with the same hop limit; there
 the decoy arrives by nature. Everywhere else every page has to open, or the engine let a
 decoy out with the wrong hop limit. With 64 hops the decoy has to arrive and be refused, which
 proves that there is one. Without the driver, so nothing on this PC is redirected."""
@@ -19,15 +19,8 @@ sys.path.insert(0, str(ROOT / "app"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 HOSTS = ("github.com", "www.google.com", "www.wikipedia.org", "www.cloudflare.com", "discord.com",
-         "x.com", "www.microsoft.com", "www.facebook.com")
+         "x.com", "www.apple.com", "www.facebook.com")
 TRIES = 12
-
-
-def within(ip: str, hops: int) -> bool:
-    with socket.socket() as s:
-        s.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, hops)
-        s.settimeout(1.5)
-        return s.connect_ex((ip, 443)) == 0
 
 
 def main(hops: int, mode: str) -> int:
@@ -35,6 +28,7 @@ def main(hops: int, mode: str) -> int:
     from goodbyedpi_pc.files import Memory, Settings
     from goodbyedpi_pc.pipe import Engine
     from live_engine import Console
+    from reach import arrives
 
     pipe = rf"\\.\pipe\gdpi-decoy-{os.getpid()}"
     settings, trial = Settings(), profiles.preset(mode).trial()
@@ -46,7 +40,7 @@ def main(hops: int, mode: str) -> int:
         time.sleep(0.05)
     # The same addresses as in real use
     ips = {h: found[0] for h, found in zip(HOSTS, protect.in_parallel(p.doh.lookup, HOSTS)) if found}
-    near = {h: within(ip, hops) for h, ip in ips.items()}
+    near = dict(zip(ips, protect.in_parallel(lambda h: arrives(ips[h], h, hops), ips)))
     print(f"{hops} hops: {len(ips)} of {len(HOSTS)} addresses", flush=True)
 
     def once(host: str) -> str:
