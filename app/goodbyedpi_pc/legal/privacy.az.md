@@ -6,7 +6,7 @@ Versiya 1 · 24 dekabr 2026
 
 ## 1. Kim cavabdehdir
 
-GoodbyeDPI PC proqramını Səid Saruxanov (GitHub-da srxnvseid) hazırlayıb. Müəllif sizin haqqınızda heç bir məlumat almır və görə bilmir.
+GoodbyeDPI PC proqramını Said Sarukhanov (GitHub-da srxnvseid) hazırlayıb. Müəllif sizin haqqınızda heç bir məlumat almır və görə bilmir.
 
 ## 2. Proqram trafikinizlə nə edir
 
