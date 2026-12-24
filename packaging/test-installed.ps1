@@ -44,6 +44,7 @@ Check 'internet with the app' (Test-Internet)
 Start-Process "$app\GoodbyeDPI-PC.exe"
 Start-Sleep 2
 Check 'a second start opens no second app' (@(Get-App).Count -eq 1)
+if (-not (Test-Path $run)) { New-Item $run | Out-Null }
 New-ItemProperty $run 'GoodbyeDPI PC' -Value "`"$app\GoodbyeDPI-PC.exe`" --hidden" -Force | Out-Null
 
 # Update over the running app
