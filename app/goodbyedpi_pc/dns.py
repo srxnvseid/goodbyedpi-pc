@@ -22,7 +22,7 @@ ENDPOINTS = (
     ("8.8.8.8", "dns.google"),
     ("8.8.4.4", "dns.google"),
 )
-CONNECT_S, REUSED_S, IDLE_S, RETRY_S = 3.0, 0.7, 60, 30
+CONNECT_S, FIRST_S, REUSED_S, IDLE_S, RETRY_S = 3.0, 1.0, 0.7, 60, 30
 MAX_LOOKUPS = 32
 
 
@@ -184,14 +184,17 @@ class DohClient:
         if len(q) < 12:
             return None
         wire = b"\0\0" + q[2:]  # RFC 8484: id 0 on the wire
-        while True:
-            reused = self._take_idle()
+        # A failed lookup would go to plain DNS, where blocked names get a wrong
+        # address, so it gets a second new connection first.
+        new_tries = 0
+        while new_tries < 2:
+            reused = self._take_idle() if new_tries == 0 else None
             conn = reused or self._connect()
             if not conn:
                 break
             try:
                 # a kept connection may be dead without a word; do not wait long for it
-                reply = conn.ask(wire, REUSED_S if reused else CONNECT_S)
+                reply = conn.ask(wire, REUSED_S if reused else CONNECT_S if new_tries else FIRST_S)
                 conn.idle_since = time.monotonic()
                 if self._closed:
                     conn.close()
@@ -203,7 +206,7 @@ class DohClient:
                 conn.close()
                 if not reused:
                     self._preferred = None
-                    break
+                    new_tries += 1
         self.failed += 1
         return None
 
