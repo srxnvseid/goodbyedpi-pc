@@ -6,6 +6,7 @@ import ctypes
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -15,7 +16,7 @@ from ctypes import wintypes
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import __version__, net, service
+from . import __version__, net
 from .files import app_home
 
 REPO = "srxnvseid/goodbyedpi-pc"
@@ -278,6 +279,8 @@ class Installer:
         self._k32.CloseHandle(self._handle)
 
     def run(self) -> bool:
-        """Windows asks for permission. The app must quit right after."""
-        return service.run_elevated(
-            str(self.path), "/SILENT /SUPPRESSMSGBOXES /NORESTART /RELAUNCH=1", show=1)
+        """Windows asks for permission. Then the installer closes this app, so we only
+        get to return True when it had nothing to close, and False when the person said no.
+        Not started as administrator by us: the installer must know who to start the new app for."""
+        command = [str(self.path), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/RELAUNCH=1"]
+        return subprocess.run(command, cwd=self.path.parent).returncode == 0

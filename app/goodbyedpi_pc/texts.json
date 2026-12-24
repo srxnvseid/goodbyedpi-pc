@@ -1,0 +1,797 @@
+{
+ "power_desc": {
+  "az": "Qorumanı aç",
+  "ru": "Включить защиту",
+  "en": "Turn protection on"
+ },
+ "power_desc_on": {
+  "az": "Qorumanı bağla",
+  "ru": "Выключить защиту",
+  "en": "Turn protection off"
+ },
+ "status_on": {
+  "az": "Qoruma açıqdır",
+  "ru": "Защита включена",
+  "en": "Protection is on"
+ },
+ "status_off": {
+  "az": "Qoruma bağlıdır",
+  "ru": "Защита выключена",
+  "en": "Protection is off"
+ },
+ "status_starting": {
+  "az": "Qoşulur…",
+  "ru": "Запуск…",
+  "en": "Starting…"
+ },
+ "subtitle_off": {
+  "az": "Bloklanmış saytları açmaq üçün klikləyin",
+  "ru": "Нажмите, чтобы открыть заблокированные сайты",
+  "en": "Click to open blocked sites on this network"
+ },
+ "subtitle_starting": {
+  "az": "Bir neçə saniyə çəkə bilər",
+  "ru": "Это может занять несколько секунд",
+  "en": "This can take a few seconds"
+ },
+ "subtitle_on_format": {
+  "az": "Saytlar maneəsiz açılır · {0}",
+  "ru": "Сайты открываются без блокировок · {0}",
+  "en": "Sites open without blocks · {0}"
+ },
+ "subtitle_on_compat_format": {
+  "az": "Saytlar maneəsiz açılır · uyğunluq rejimi · {0}",
+  "ru": "Сайты открываются без блокировок · режим совместимости · {0}",
+  "en": "Sites open without blocks · compatibility mode · {0}"
+ },
+ "settings_title": {
+  "az": "Ayarlar",
+  "ru": "Настройки",
+  "en": "Settings"
+ },
+ "back": {
+  "az": "Geri",
+  "ru": "Назад",
+  "en": "Back"
+ },
+ "update_later": {
+  "az": "Sonra",
+  "ru": "Позже",
+  "en": "Later"
+ },
+ "update_action_update": {
+  "az": "Yenilə",
+  "ru": "Обновить",
+  "en": "Update"
+ },
+ "update_ready_format": {
+  "az": "Yeniləmə hazırdır: {0}",
+  "ru": "Доступно обновление: {0}",
+  "en": "Update ready: {0}"
+ },
+ "update_notif_title": {
+  "az": "Yeniləmə hazırdır: GoodbyeDPI PC {0}",
+  "ru": "Доступно обновление: GoodbyeDPI PC {0}",
+  "en": "Update ready: GoodbyeDPI PC {0}"
+ },
+ "update_notif_body_default": {
+  "az": "Yeni versiyanı yükləyib quraşdıra bilərsiniz.",
+  "ru": "Новая версия готова к загрузке и установке.",
+  "en": "A new version is ready to download and install."
+ },
+ "pref_news": {
+  "az": "Müəllifdən mesajlar",
+  "ru": "Сообщения от автора приложения",
+  "en": "Messages from the developer"
+ },
+ "pref_news_summary": {
+  "az": "Vacib xəbərlər və bildirişlər. Haqqınızda heç nə göndərilmir",
+  "ru": "Важные новости и уведомления. О вас ничего не отправляется",
+  "en": "Important news and notices. Nothing about you is sent"
+ },
+ "news_open": {
+  "az": "Aç",
+  "ru": "Открыть",
+  "en": "Open"
+ },
+ "updates_title": {
+  "az": "Yeniləmələr və versiyalar",
+  "ru": "Обновления и версии",
+  "en": "Updates & Versions"
+ },
+ "update_available_format": {
+  "az": "Yeniləmə var: {0}",
+  "ru": "Есть обновление: {0}",
+  "en": "Update available: {0}"
+ },
+ "status_up_to_date": {
+  "az": "Ən son versiyadır",
+  "ru": "Последняя версия",
+  "en": "Up to date"
+ },
+ "status_checking": {
+  "az": "Yoxlanılır…",
+  "ru": "Проверка…",
+  "en": "Checking…"
+ },
+ "status_update_available": {
+  "az": "Yeniləmə var",
+  "ru": "Есть обновление",
+  "en": "Update available"
+ },
+ "status_offline": {
+  "az": "İnternet yoxdur və ya limit dolub",
+  "ru": "Нет сети или лимит запросов",
+  "en": "Offline or rate-limited"
+ },
+ "pref_updates": {
+  "az": "Yeniləmələr",
+  "ru": "Обновления",
+  "en": "Updates"
+ },
+ "pref_updates_open": {
+  "az": "Tətbiq yeniləmələri və versiyalar",
+  "ru": "Обновления и версии",
+  "en": "App updates & versions"
+ },
+ "pref_auto_update": {
+  "az": "Yeniləmələri avtomatik yoxla",
+  "ru": "Проверять обновления автоматически",
+  "en": "Check for updates automatically"
+ },
+ "pref_auto_update_summary": {
+  "az": "Yeni versiya çıxan kimi bildiriş göstərir (qoruma açıq olanda bir neçə dəqiqə ərzində)",
+  "ru": "Сообщает сразу после выхода новой версии (в течение нескольких минут, пока защита включена)",
+  "en": "Notifies you as soon as a new version is out (within minutes while protection is on)"
+ },
+ "pref_prereleases": {
+  "az": "Beta versiyaları da göstər",
+  "ru": "Показывать бета-версии",
+  "en": "Include pre-releases"
+ },
+ "pref_prereleases_summary": {
+  "az": "Sınaq versiyalarını da təklif et (daha az stabil ola bilər)",
+  "ru": "Предлагать также тестовые сборки (могут быть менее стабильны)",
+  "en": "Also offer test builds (may be less stable)"
+ },
+ "pref_connection": {
+  "az": "Qoşulma",
+  "ru": "Подключение",
+  "en": "Connection"
+ },
+ "pref_bypass_mode": {
+  "az": "Blokdan keçid rejimi",
+  "ru": "Режим обхода",
+  "en": "Bypass mode"
+ },
+ "bypass_auto": {
+  "az": "Avto (tövsiyə olunur)",
+  "ru": "Авто (рекомендуется)",
+  "en": "Auto (recommended)"
+ },
+ "bypass_auto_desc": {
+  "az": "Bir neçə məşhur saytı açıb ən yaxşı işləyən rejimi tapır və hər şəbəkə üçün yadda saxlayır.",
+  "ru": "Открывает несколько известных сайтов, находит лучший режим и запоминает его для каждой сети.",
+  "en": "Opens a few well-known sites to find the mode that works best, and remembers it for each network."
+ },
+ "pref_encrypted_dns": {
+  "az": "Şifrəli DNS",
+  "ru": "Шифрованный DNS",
+  "en": "Encrypted DNS"
+ },
+ "pref_encrypted_dns_summary": {
+  "az": "Provayder hansı sayta girdiyinizi oxuya və ya dəyişdirə bilmir. Cloudflare və ya Google işlədilir; bloklanıbsa, aşağıdakı ehtiyat DNS istifadə olunur. Qorumanı yenidən açanda tətbiq olunur.",
+  "ru": "Провайдер не может прочитать или подменить запросы сайтов. Используется Cloudflare или Google. Если они заблокированы, работает DNS-сервер ниже, без шифрования. Сработает при следующем включении защиты",
+  "en": "Your provider can't read or fake site lookups. Uses Cloudflare or Google. If they are blocked, the DNS server below is used, without encryption. Applies the next time protection is turned on"
+ },
+ "pref_diagnostics": {
+  "az": "Diaqnostika hesabatı",
+  "ru": "Отчёт для диагностики",
+  "en": "Diagnostic report"
+ },
+ "pref_diagnostics_summary": {
+  "az": "Nəsə işləmədikdə: Windows, rejim və xətalar. Baxdığınız saytlar yazılmır. Kopyalamadan əvvəl mətni görürsünüz",
+  "ru": "Если что-то не работает: Windows, режим и ошибки. Без истории сайтов. Вы видите текст до копирования",
+  "en": "For when something does not work: Windows, mode and errors. No browsing history. You see it before copying"
+ },
+ "copy": {
+  "az": "Kopyala",
+  "ru": "Копировать",
+  "en": "Copy"
+ },
+ "engine_vary": {
+  "az": "dəyişən",
+  "ru": "меняется",
+  "en": "varied"
+ },
+ "bypass_standard": {
+  "az": "Standart",
+  "ru": "Стандартный",
+  "en": "Standard"
+ },
+ "bypass_fast": {
+  "az": "Sürətli",
+  "ru": "Быстрый",
+  "en": "Fast"
+ },
+ "bypass_alternative": {
+  "az": "Alternativ",
+  "ru": "Альтернативный",
+  "en": "Alternative"
+ },
+ "bypass_classic": {
+  "az": "Klassik",
+  "ru": "Классический",
+  "en": "Classic"
+ },
+ "bypass_custom": {
+  "az": "Fərdi",
+  "ru": "Свой",
+  "en": "Custom"
+ },
+ "bypass_standard_desc": {
+  "az": "Saytın adını filtrdən üç üsulla gizlədir. Güclü bloklanan şəbəkələr üçün; səhifələr bir az gec açıla bilər.",
+  "ru": "Скрывает имя сайта от фильтра тремя способами. Для строгих сетей; новые соединения начинаются чуть медленнее.",
+  "en": "Hides the site name from the filter in three ways. For strict networks; new connections start a little slower."
+ },
+ "bypass_fast_desc": {
+  "az": "Saytlar daha tez açılır, əlaqə daha sabit olur. Bəzi saytlar açılmasa, Standart rejimə qayıdın.",
+  "ru": "Страницы открываются быстрее, меньше потерь пакетов. Если сайт не открывается, вернитесь к Стандартному.",
+  "en": "Pages start faster with less packet loss. Switch back to Standard if a site stops opening."
+ },
+ "bypass_alternative_desc": {
+  "az": "Video və ya bəzi saytlar Standart rejimdə açılmırsa, bunu sınayın.",
+  "ru": "Попробуйте, если видео или некоторые сайты не открываются в Стандартном режиме.",
+  "en": "Try this if video or some sites don't open with Standard."
+ },
+ "bypass_classic_desc": {
+  "az": "Orijinal GoodbyeDPI-ın -9 seçimi kimi işləyir.",
+  "ru": "Работает как оригинальный GoodbyeDPI с параметром -9.",
+  "en": "Works like the original GoodbyeDPI with its -9 option."
+ },
+ "bypass_custom_desc": {
+  "az": "Aşağıdakı Əlavə ayarları istifadə edir.",
+  "ru": "Использует значения из раздела «Дополнительно».",
+  "en": "Uses the Advanced values below."
+ },
+ "pref_dns": {
+  "az": "Ehtiyat DNS serveri",
+  "ru": "Запасной DNS-сервер",
+  "en": "Backup DNS server"
+ },
+ "pref_dns_summary_format": {
+  "az": "{0} · {1}. Bəzi saytlar ümumiyyətlə açılmırsa, başqasını sınayın.",
+  "ru": "{0} · {1}. Попробуйте другой, если некоторые сайты вообще не находятся.",
+  "en": "{0} · {1}. Try another one if some sites can't be found at all."
+ },
+ "dns_yandex": {
+  "az": "Yandex",
+  "ru": "Яндекс",
+  "en": "Yandex"
+ },
+ "dns_quad9": {
+  "az": "Quad9",
+  "ru": "Quad9",
+  "en": "Quad9"
+ },
+ "dns_opendns": {
+  "az": "OpenDNS",
+  "ru": "OpenDNS",
+  "en": "OpenDNS"
+ },
+ "pref_host_split": {
+  "az": "Sayt adını böl",
+  "ru": "Делить имя сайта",
+  "en": "Split the site name"
+ },
+ "pref_host_split_summary": {
+  "az": "İlk paketi sayt adının ortasından kəsir",
+  "ru": "Разрезает первый пакет посередине имени сайта",
+  "en": "Cuts the first packet in the middle of the site name"
+ },
+ "pref_tlsrec": {
+  "az": "Əlaqə başlanğıcını iki hissəyə böl",
+  "ru": "Делить рукопожатие на две части",
+  "en": "Split the handshake in two"
+ },
+ "pref_tlsrec_summary": {
+  "az": "Şifrəli əlaqənin ilk mesajını sayt adının içində iki hissəyə ayırır",
+  "ru": "Делит первое зашифрованное сообщение на две части внутри имени сайта",
+  "en": "Splits the first encrypted message into two parts inside the site name"
+ },
+ "pref_disorder": {
+  "az": "Qarışıq sıra",
+  "ru": "Обратный порядок",
+  "en": "Out-of-order send"
+ },
+ "pref_disorder_summary": {
+  "az": "Birinci hissə qalanından sonra çatır",
+  "ru": "Первая часть приходит после остальных",
+  "en": "The first part arrives after the rest"
+ },
+ "pref_autostart": {
+  "az": "Windows ilə başlat",
+  "ru": "Запускать вместе с Windows",
+  "en": "Start with Windows"
+ },
+ "pref_excluded_apps": {
+  "az": "Qorumasız tətbiqlər",
+  "ru": "Приложения без защиты",
+  "en": "Apps without protection"
+ },
+ "pref_excluded_apps_summary": {
+  "az": "Seçilən oyun və proqramlar internetə birbaşa qoşulur. Qorumanı yenidən açanda tətbiq olunur.",
+  "ru": "Выбранные игры и программы подключаются напрямую. Сработает при следующем включении защиты",
+  "en": "Chosen games and programs connect directly. Applies the next time protection is turned on"
+ },
+ "pref_ipv6": {
+  "az": "IPv6 istifadə et",
+  "ru": "Использовать IPv6",
+  "en": "Use IPv6"
+ },
+ "pref_ipv6_summary": {
+  "az": "Şəbəkədə IPv6 yoxdursa, avtomatik söndürülür ki, saytlar gecikməsin",
+  "ru": "Автоматически отключается, если в сети нет IPv6, чтобы сайты не тормозили",
+  "en": "Turned off automatically when the network has no IPv6, so sites don't stall"
+ },
+ "pref_advanced": {
+  "az": "Əlavə ayarlar",
+  "ru": "Дополнительно",
+  "en": "Advanced"
+ },
+ "pref_engine_info": {
+  "az": "Hazırkı texniki ayarlar",
+  "ru": "Текущие технические настройки",
+  "en": "Current technical setup"
+ },
+ "engine_split_format": {
+  "az": "bölmə {0}",
+  "ru": "разделение {0}",
+  "en": "split {0}"
+ },
+ "engine_host_split": {
+  "az": "adın ortasından bölmə",
+  "ru": "разделение в имени",
+  "en": "split inside name"
+ },
+ "engine_tlsrec": {
+  "az": "TLS qeyd bölgüsü",
+  "ru": "разделение TLS-записи",
+  "en": "TLS record split"
+ },
+ "engine_disorder": {
+  "az": "qarışıq sıra",
+  "ru": "обратный порядок",
+  "en": "disorder"
+ },
+ "engine_quic": {
+  "az": "QUIC → TCP",
+  "ru": "QUIC → TCP",
+  "en": "QUIC → TCP"
+ },
+ "engine_fake_ttl_format": {
+  "az": "saxta paket TTL {0}",
+  "ru": "ложный пакет TTL {0}",
+  "en": "fake TTL {0}"
+ },
+ "engine_fake_off": {
+  "az": "saxta paket yoxdur",
+  "ru": "без ложного пакета",
+  "en": "no fake packet"
+ },
+ "pref_split_pos": {
+  "az": "Bölmə mövqeyi",
+  "ru": "Позиция разделения",
+  "en": "Split position"
+ },
+ "pref_fake_on": {
+  "az": "Saxta paket",
+  "ru": "Ложный пакет",
+  "en": "Fake packet"
+ },
+ "pref_fake_ttl": {
+  "az": "Saxta paket TTL",
+  "ru": "TTL ложного пакета",
+  "en": "Fake packet TTL"
+ },
+ "pref_about": {
+  "az": "Haqqında",
+  "ru": "О приложении",
+  "en": "About"
+ },
+ "pref_developer": {
+  "az": "Tərtibatçı",
+  "ru": "Разработчик",
+  "en": "Developer"
+ },
+ "pref_source": {
+  "az": "Mənbə kodu",
+  "ru": "Исходный код",
+  "en": "Source code"
+ },
+ "pref_credits": {
+  "az": "Təşəkkürlər",
+  "ru": "Благодарности",
+  "en": "Credits"
+ },
+ "pref_credits_summary": {
+  "az": "ValdikSS-in GoodbyeDPI layihəsi və onun iştirakçıları əsasında",
+  "ru": "Основано на GoodbyeDPI от ValdikSS и его участников",
+  "en": "Based on GoodbyeDPI by ValdikSS and contributors"
+ },
+ "pref_version": {
+  "az": "Versiya",
+  "ru": "Версия",
+  "en": "Version"
+ },
+ "updates_installed": {
+  "az": "Quraşdırılmış versiya",
+  "ru": "Установленная версия",
+  "en": "Installed version"
+ },
+ "updates_all_versions": {
+  "az": "Bütün versiyalar",
+  "ru": "Все версии",
+  "en": "All versions"
+ },
+ "updates_loading": {
+  "az": "Versiyalar yüklənir…",
+  "ru": "Загрузка версий…",
+  "en": "Loading versions…"
+ },
+ "updates_never_checked": {
+  "az": "hələ yoxlanılmayıb",
+  "ru": "ещё не проверялось",
+  "en": "not checked yet"
+ },
+ "updates_device_meta": {
+  "az": "Yoxlanıldı: {0}",
+  "ru": "Проверено: {0}",
+  "en": "Checked: {0}"
+ },
+ "updates_error_offline": {
+  "az": "GitHub-a qoşulmaq alınmadı. İnterneti yoxlayın və yenidən cəhd edin.",
+  "ru": "Не удалось связаться с GitHub. Проверьте подключение и повторите.",
+  "en": "Couldn't reach GitHub. Check your connection and try again."
+ },
+ "updates_error_rate_limited": {
+  "az": "GitHub müvəqqəti olaraq sorğuları məhdudlaşdırıb. Bir az sonra yenidən cəhd edin.",
+  "ru": "GitHub временно ограничил запросы. Повторите чуть позже.",
+  "en": "GitHub is limiting requests for now. Try again in a little while."
+ },
+ "updates_empty": {
+  "az": "Hələ heç bir versiya dərc olunmayıb.",
+  "ru": "Версии ещё не опубликованы.",
+  "en": "No versions have been published yet."
+ },
+ "retry": {
+  "az": "Yenidən cəhd et",
+  "ru": "Повторить",
+  "en": "Retry"
+ },
+ "open_github_releases": {
+  "az": "GitHub-da aç",
+  "ru": "Открыть на GitHub",
+  "en": "Open GitHub Releases"
+ },
+ "check_now": {
+  "az": "İndi yoxla",
+  "ru": "Проверить сейчас",
+  "en": "Check now"
+ },
+ "chip_current": {
+  "az": "Hazırkı",
+  "ru": "Текущая",
+  "en": "Current"
+ },
+ "chip_latest": {
+  "az": "Ən son",
+  "ru": "Последняя",
+  "en": "Latest"
+ },
+ "chip_newer": {
+  "az": "Daha yeni",
+  "ru": "Новее",
+  "en": "Newer"
+ },
+ "chip_prerelease": {
+  "az": "Beta",
+  "ru": "Бета",
+  "en": "Pre-release"
+ },
+ "show_more": {
+  "az": "Daha çox",
+  "ru": "Подробнее",
+  "en": "Show more"
+ },
+ "show_less": {
+  "az": "Daha az",
+  "ru": "Свернуть",
+  "en": "Show less"
+ },
+ "view_on_github": {
+  "az": "GitHub-da bax",
+  "ru": "Открыть на GitHub",
+  "en": "View on GitHub"
+ },
+ "reinstall": {
+  "az": "Yenidən quraşdır",
+  "ru": "Переустановить",
+  "en": "Reinstall"
+ },
+ "switch_to_format": {
+  "az": "{0} versiyasına keç",
+  "ru": "Перейти на {0}",
+  "en": "Switch to {0}"
+ },
+ "update_download_install": {
+  "az": "Yüklə və quraşdır",
+  "ru": "Скачать и установить",
+  "en": "Download & Install"
+ },
+ "download_size_format": {
+  "az": "Yükləmə ölçüsü: {0}",
+  "ru": "Размер загрузки: {0}",
+  "en": "Download size: {0}"
+ },
+ "downloading_format": {
+  "az": "{0} yüklənir…",
+  "ru": "Загрузка {0}…",
+  "en": "Downloading {0}…"
+ },
+ "download_progress_format": {
+  "az": "{0}% · {1} / {2}",
+  "ru": "{0}% · {1} / {2}",
+  "en": "{0}% · {1} / {2}"
+ },
+ "language_bar_desc": {
+  "az": "Dil seçimi",
+  "ru": "Язык приложения",
+  "en": "App language"
+ },
+ "cancel": {
+  "az": "Ləğv et",
+  "ru": "Отмена",
+  "en": "Cancel"
+ },
+ "close": {
+  "az": "Bağla",
+  "ru": "Закрыть",
+  "en": "Close"
+ },
+ "sha_verified": {
+  "az": "Fayl yoxlanıldı (SHA-256 uyğundur)",
+  "ru": "Файл проверен (SHA-256 совпадает)",
+  "en": "File verified (SHA-256 matches)"
+ },
+ "sha_missing": {
+  "az": "Bu versiya üçün yoxlama faylı yoxdur, ona görə quraşdırılmadı.",
+  "ru": "Для этой версии нет контрольной суммы, поэтому она не установлена.",
+  "en": "No checksum was published for this version, so it was not installed."
+ },
+ "error_checksum": {
+  "az": "Yüklənən fayl zədələnib və silindi. Yenidən cəhd edin.",
+  "ru": "Загруженный файл повреждён и удалён. Повторите попытку.",
+  "en": "The downloaded file was damaged and has been deleted. Try again."
+ },
+ "error_storage": {
+  "az": "Faylı yadda saxlamaq alınmadı. Yaddaşda yer olduğunu yoxlayın.",
+  "ru": "Не удалось сохранить файл. Проверьте свободное место.",
+  "en": "Couldn't save the file. Check that there is free storage."
+ },
+ "error_network": {
+  "az": "Yükləmə dayandı. İnterneti yoxlayın və yenidən cəhd edin.",
+  "ru": "Загрузка прервалась. Проверьте подключение и повторите.",
+  "en": "The download stopped. Check your connection and try again."
+ },
+ "install_permission_denied": {
+  "az": "İcazə verilmədi, ona görə yeniləmə quraşdırılmadı.",
+  "ru": "Разрешение не дано, поэтому обновление не установлено.",
+  "en": "Permission was not given, so the update was not installed."
+ },
+ "pref_autostart_summary": {
+  "az": "Saatın yanında açılır və qorumanı özü işə salır",
+  "ru": "Открывается рядом с часами и сразу включает защиту",
+  "en": "Opens next to the clock and turns protection on"
+ },
+ "pref_language": {
+  "az": "Dil",
+  "ru": "Язык",
+  "en": "Language"
+ },
+ "pref_legal": {
+  "az": "Şərtlər və məxfilik",
+  "ru": "Условия и приватность",
+  "en": "Terms and privacy"
+ },
+ "pref_legal_summary": {
+  "az": "Proqram haqqınızda heç nə toplamır",
+  "ru": "Программа ничего о вас не собирает",
+  "en": "The app collects nothing about you"
+ },
+ "terms": {
+  "az": "Şərtlər",
+  "ru": "Условия",
+  "en": "Terms"
+ },
+ "privacy": {
+  "az": "Məxfilik",
+  "ru": "Приватность",
+  "en": "Privacy"
+ },
+ "legal_agree": {
+  "az": "Şərtləri və məxfilik siyasətini oxudum, razıyam",
+  "ru": "Я прочитал(а) условия и политику конфиденциальности и согласен(на)",
+  "en": "I have read the terms and the privacy policy and agree"
+ },
+ "legal_continue": {
+  "az": "Davam et",
+  "ru": "Продолжить",
+  "en": "Continue"
+ },
+ "quit": {
+  "az": "Çıx",
+  "ru": "Выйти",
+  "en": "Quit"
+ },
+ "open_app": {
+  "az": "Aç",
+  "ru": "Открыть",
+  "en": "Open"
+ },
+ "minimise": {
+  "az": "Kiçilt",
+  "ru": "Свернуть",
+  "en": "Minimise"
+ },
+ "notifications": {
+  "az": "Bildirişlər",
+  "ru": "Уведомления",
+  "en": "Notifications"
+ },
+ "notifications_empty": {
+  "az": "Yeni bildiriş yoxdur",
+  "ru": "Новых уведомлений нет",
+  "en": "Nothing new"
+ },
+ "notifications_hint": {
+  "az": "Yeni versiyalar və müəllifin mesajları burada görünür.",
+  "ru": "Здесь появляются новые версии и сообщения автора.",
+  "en": "New versions and messages from the developer appear here."
+ },
+ "just_now": {
+  "az": "indicə",
+  "ru": "только что",
+  "en": "just now"
+ },
+ "apps_add": {
+  "az": "Proqram seç",
+  "ru": "Выбрать программу",
+  "en": "Choose a program"
+ },
+ "apps_running": {
+  "az": "Hazırda açıq olanlar",
+  "ru": "Сейчас открыты",
+  "en": "Open right now"
+ },
+ "apps_chosen": {
+  "az": "Qorumasız",
+  "ru": "Без защиты",
+  "en": "Without protection"
+ },
+ "apps_none": {
+  "az": "Hamısı qorunur",
+  "ru": "Все под защитой",
+  "en": "All are protected"
+ },
+ "apps_remove": {
+  "az": "Çıxar",
+  "ru": "Убрать",
+  "en": "Remove"
+ },
+ "apps_add_one": {
+  "az": "Əlavə et",
+  "ru": "Добавить",
+  "en": "Add"
+ },
+ "copied": {
+  "az": "Kopyalandı",
+  "ru": "Скопировано",
+  "en": "Copied"
+ },
+ "tray_hint": {
+  "az": "GoodbyeDPI PC saatın yanında işləməyə davam edir. Tam bağlamaq üçün ikona sağ klikləyib Çıx seçin.",
+  "ru": "GoodbyeDPI PC продолжает работать рядом с часами. Чтобы закрыть полностью, нажмите на значок правой кнопкой и выберите «Выйти».",
+  "en": "GoodbyeDPI PC keeps running next to the clock. To close it fully, right-click its icon and choose Quit."
+ },
+ "clash_title": {
+  "az": "Köhnə GoodbyeDPI işləyir",
+  "ru": "Работает старый GoodbyeDPI",
+  "en": "The old GoodbyeDPI is running"
+ },
+ "clash_service": {
+  "az": "Bu kompüterdə GoodbyeDPI-ın köhnə versiyası Windows xidməti kimi işləyir. İkisi birlikdə internetinizi poza bilər.\n\nKöhnəni dayandıraq? Silinmir, sadəcə Windows ilə özü başlamır. Windows icazə istəyəcək.",
+  "ru": "На этом компьютере старая версия GoodbyeDPI работает как служба Windows. Вместе они могут нарушить работу интернета.\n\nОстановить старую? Она не удаляется, а просто перестаёт запускаться с Windows. Windows попросит разрешение.",
+  "en": "An older GoodbyeDPI runs on this computer as a Windows service. The two together can break your internet.\n\nStop the old one? It is not removed, it just no longer starts with Windows. Windows will ask for permission."
+ },
+ "clash_stop": {
+  "az": "Dayandır və davam et",
+  "ru": "Остановить старую",
+  "en": "Stop it and continue"
+ },
+ "clash_program_title": {
+  "az": "Oxşar proqram işləyir",
+  "ru": "Работает похожая программа",
+  "en": "A similar program is running"
+ },
+ "clash_program": {
+  "az": "{0} eyni işi görür və ikisi birlikdə internetinizi poza bilər. Onu bağlayın, sonra yenidən cəhd edin.",
+  "ru": "{0} делает то же самое, вместе они могут нарушить работу интернета. Закройте её и попробуйте снова.",
+  "en": "{0} does the same job, and the two together can break your internet. Close it, then try again."
+ },
+ "not_now": {
+  "az": "İndi yox",
+  "ru": "Не сейчас",
+  "en": "Not now"
+ },
+ "problem_title": {
+  "az": "Qoruma açılmadı",
+  "ru": "Защита не включилась",
+  "en": "Protection did not start"
+ },
+ "problem_missing": {
+  "az": "Proqramın bir hissəsi tapılmadı. Onu yenidən quraşdırın.",
+  "ru": "Часть программы не найдена. Установите её заново.",
+  "en": "A part of the app is missing. Install the app again."
+ },
+ "problem_denied": {
+  "az": "Windows mühərriki işə salmağa icazə vermədi. Proqramı yenidən quraşdırın.",
+  "ru": "Windows не разрешила запустить движок. Установите программу заново.",
+  "en": "Windows did not allow the engine to start. Install the app again."
+ },
+ "problem_engine": {
+  "az": "Mühərrik işə düşmədi. Kompüteri yenidən başladın. Kömək etməsə, Ayarlarda diaqnostika hesabatına baxın.",
+  "ru": "Движок не запустился. Перезагрузите компьютер. Если не поможет, откройте отчёт для диагностики в Настройках.",
+  "en": "The engine did not start. Restart the computer. If that does not help, open the diagnostic report in Settings."
+ },
+ "problem_old_still": {
+  "az": "Köhnə GoodbyeDPI dayanmadı, ona görə qoruma açılmadı.",
+  "ru": "Старый GoodbyeDPI не остановился, поэтому защита не включена.",
+  "en": "The old GoodbyeDPI did not stop, so protection was not turned on."
+ },
+ "problem_stopped_title": {
+  "az": "Qoruma dayandı",
+  "ru": "Защита остановилась",
+  "en": "Protection has stopped"
+ },
+ "problem_stopped": {
+  "az": "Mühərrik gözlənilmədən dayandı. İnternetiniz adi qaydada işləyir. Qorumanı yenidən açın.",
+  "ru": "Движок неожиданно остановился. Интернет работает как обычно. Включите защиту снова.",
+  "en": "The engine stopped unexpectedly. Your internet works as usual. Turn protection on again."
+ },
+ "blocked_warning": {
+  "az": "Antivirus və ya firewall proqramı qorumaya mane olur, ona görə saytlar birbaşa açılır. GoodbyeDPI PC üçün icazə verin.",
+  "ru": "Антивирус или брандмауэр мешает защите, поэтому сайты открываются напрямую. Разрешите GoodbyeDPI PC.",
+  "en": "An antivirus or firewall gets in the way, so sites open without protection. Allow GoodbyeDPI PC in it."
+ },
+ "install_title": {
+  "az": "{0} quraşdırılsın?",
+  "ru": "Установить {0}?",
+  "en": "Install {0}?"
+ },
+ "install_message": {
+  "az": "Fayl yüklənib yoxlanılacaq. Sonra Windows icazə istəyəcək, proqram bağlanıb yenidən açılacaq. Ayarlarınız qalır.",
+  "ru": "Файл будет скачан и проверен. Затем Windows попросит разрешение, программа закроется и откроется снова. Настройки сохранятся.",
+  "en": "The file is downloaded and checked. Then Windows asks for permission, and the app closes and opens again. Your settings stay."
+ },
+ "install_ok": {
+  "az": "Quraşdır",
+  "ru": "Установить",
+  "en": "Install"
+ },
+ "size_mb": {
+  "az": "{0} MB",
+  "ru": "{0} МБ",
+  "en": "{0} MB"
+ }
+}

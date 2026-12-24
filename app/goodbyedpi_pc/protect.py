@@ -72,6 +72,11 @@ class Protection:
         self._round += 1  # a running check stops at its next step
         self._jobs.put(self._stop)
 
+    def mode_changed(self) -> None:
+        """Another mode was chosen: use it now, not only the next time."""
+        self._round += 1
+        self._jobs.put(self._retune)
+
     def close(self) -> None:
         """Off, and wait for it: the app is about to end."""
         self.turn_off()
@@ -139,6 +144,11 @@ class Protection:
         log.add("protection on")
         self._set(ON)
         if round_ == self._round:  # not turned off meanwhile
+            self._tune(first=True)
+
+    def _retune(self) -> None:
+        if self.state == ON:
+            self._apply(self._start_profile())
             self._tune(first=True)
 
     def _ask_network(self) -> dict:
