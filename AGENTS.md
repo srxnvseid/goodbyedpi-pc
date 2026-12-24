@@ -18,3 +18,6 @@ GoodbyeDPI PC is the Windows version of [GoodbyeDPI Android](https://github.com/
 ## Screens
 - Follow Android's DESIGN.md. Colours only from `Theme.qml`. Texts in `texts.json`, in az, en and ru, in plain words.
 - The window is 360 pixels wide. Check all three languages with `packaging/screenshots.py`; Russian is the longest.
+
+## Release notes
+- Start `docs/releases/v<version>.md` with one or two sentences in Azerbaijani. The update notification shows the first line, in every app language.
