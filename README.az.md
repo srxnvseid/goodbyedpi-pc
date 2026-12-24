@@ -19,7 +19,7 @@ Müəllif: **[@srxnvseid](https://github.com/srxnvseid)** (Said Sarukhanov · [G
 
 ## Nə edir
 
-- Hər əlaqənin ilk paketini bölərək saytın adını filtrlərdən gizlədir, lazım olanda yalançı paket əlavə edir. Bölünmə hər əlaqədə dəyişir.
+- Hər əlaqənin ilk paketini bölərək saytın adını filtrlərdən gizlədir, lazım olanda saxta paket əlavə edir. Bölünmə hər əlaqədə dəyişir.
 - Hər şəbəkədə işləyən rejimi tapır, yadda saxlayır və şəbəkə dəyişəndə yenidən yoxlayır.
 - DNS sorğularını şifrələyir (Cloudflare və ya Google), provayder onları oxuya və ya dəyişdirə bilmir. Onlar bloklanıbsa, Yandex, Quad9 və ya OpenDNS istifadə olunur.
 - QUIC-dən (UDP 443) imtina edir ki, brauzerlər və YouTube adi HTTPS işlətsin; onu blokdan çıxarmaq mümkündür.
@@ -49,9 +49,9 @@ Quraşdırıcı hələ imzalanmadığı üçün Windows "Windows protected your 
 | Rejim | Nə edir |
 |---|---|
 | **Avto** (əvvəlcədən seçilib) | Səkkiz məşhur saytı açır, bu şəbəkədə işləyən rejimi tapır və yadda saxlayır |
-| **Standart** | İlk paketi sayt adının ortasından kəsir, şifrəli salamlaşmanı iki yerə bölür, birinci hissəni sonra göndərir və yalançı paket əlavə edir |
+| **Standart** | İlk paketi sayt adının ortasından kəsir, şifrəli salamlaşmanı iki yerə bölür, birinci hissəni sonra göndərir və saxta paket əlavə edir |
 | **Sürətli** | Yalnız iki bölmə. Gözləmə yoxdur, səhifələr tez açılır |
-| **Alternativ** | Yalançı paketsiz Standart. Google tətbiqi, video və ya bəzi saytlar açılmayanda |
+| **Alternativ** | Saxta paketsiz Standart. Google tətbiqi, video və ya bəzi saytlar açılmayanda |
 | **Klassik** | İlk Android versiyasının etdiyi, orijinal GoodbyeDPI-ın `-9` rejimi ilə eyni |
 | **Fərdi** | Əlavə ayarlardakı öz dəyərləriniz |
 
@@ -80,8 +80,8 @@ Bu proqram ondan əvvəlki layihələri quran insanların sayəsində mövcuddur
 ### 1. Kök layihə: [ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI)
 Orijinal Windows proqramı və Klassik rejimin təkrarladığı `-9` seçimi. Yaradıcısı və iştirakçıları: **[@ValdikSS](https://github.com/ValdikSS)**, [@EgorWeders](https://github.com/EgorWeders), [@eltociear](https://github.com/eltociear) (Ikko Eltociear Ashimine), [@KOLANICH](https://github.com/KOLANICH), [@pash7ka](https://github.com/pash7ka) (Pavel Rubin), [@divinenickname](https://github.com/divinenickname) (Alexander Ilinykh), [@AmanUllahYasir](https://github.com/AmanUllahYasir) (Aman Ullah Yasir), [@Sovenok-Hacker](https://github.com/Sovenok-Hacker) (Artem), [@glvoff](https://github.com/glvoff) (JijogBf), [@LiviaMedeiros](https://github.com/LiviaMedeiros), [@binbonn](https://github.com/binbonn) (Ozkan), [@r4sas](https://github.com/r4sas) (R4SAS), [@RknMustDie512](https://github.com/RknMustDie512), [@Viktor45](https://github.com/Viktor45), [@VladWinner](https://github.com/VladWinner) (Vlad), [@alisharifi76](https://github.com/alisharifi76), [@beatcracker](https://github.com/beatcracker), [@mdashlw](https://github.com/mdashlw), [@msekmfb](https://github.com/msekmfb), `drogga`, `mohadangKim`.
 
-### 2. Root-suz bölmə və yalançı paket: [hufrea/byedpi](https://github.com/hufrea/byedpi)
-Yalançı paketin və tərs ardıcıllığın ideyaları. **[@hufrea](https://github.com/hufrea)**, [@dartvader316](https://github.com/dartvader316), [@magras](https://github.com/magras), [@dovecoteescapee](https://github.com/dovecoteescapee), [@Lurker00](https://github.com/Lurker00), [@lufog](https://github.com/lufog), [@cerg2010cerg2010](https://github.com/cerg2010cerg2010), [@EgorKin](https://github.com/EgorKin), [@eltociear](https://github.com/eltociear), [@vladiscripts](https://github.com/vladiscripts), [@simwin](https://github.com/simwin), [@gxosty](https://github.com/gxosty), [@trevarj](https://github.com/trevarj), [@NullVerdict](https://github.com/NullVerdict), [@a-mertdincer](https://github.com/a-mertdincer), [@daniliammo](https://github.com/daniliammo), [@Trigger239](https://github.com/Trigger239), [@alexax66](https://github.com/alexax66).
+### 2. Root-suz bölmə və saxta paket: [hufrea/byedpi](https://github.com/hufrea/byedpi)
+Saxta paketin və tərs ardıcıllığın ideyaları. **[@hufrea](https://github.com/hufrea)**, [@dartvader316](https://github.com/dartvader316), [@magras](https://github.com/magras), [@dovecoteescapee](https://github.com/dovecoteescapee), [@Lurker00](https://github.com/Lurker00), [@lufog](https://github.com/lufog), [@cerg2010cerg2010](https://github.com/cerg2010cerg2010), [@EgorKin](https://github.com/EgorKin), [@eltociear](https://github.com/eltociear), [@vladiscripts](https://github.com/vladiscripts), [@simwin](https://github.com/simwin), [@gxosty](https://github.com/gxosty), [@trevarj](https://github.com/trevarj), [@NullVerdict](https://github.com/NullVerdict), [@a-mertdincer](https://github.com/a-mertdincer), [@daniliammo](https://github.com/daniliammo), [@Trigger239](https://github.com/Trigger239), [@alexax66](https://github.com/alexax66).
 
 ### 3. Şəbəkə sürücüsü: [basil00/WinDivert](https://github.com/basil00/WinDivert)
 **[@basil00](https://github.com/basil00)** və iştirakçılar. Paketləri mühərrikə o ötürür.
