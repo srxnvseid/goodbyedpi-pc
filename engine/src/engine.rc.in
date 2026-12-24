@@ -1,0 +1,25 @@
+#include <windows.h>
+1 VERSIONINFO
+FILEVERSION @ENGINE_VERSION_NUM@
+PRODUCTVERSION @ENGINE_VERSION_NUM@
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Said Sarukhanov"
+      VALUE "FileDescription", "GoodbyeDPI PC engine"
+      VALUE "FileVersion", "@ENGINE_VERSION@"
+      VALUE "LegalCopyright", "Copyright (c) 2026 Said Sarukhanov. MIT License."
+      VALUE "OriginalFilename", "goodbyedpi-engine.exe"
+      VALUE "ProductName", "GoodbyeDPI PC"
+      VALUE "ProductVersion", "@ENGINE_VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
