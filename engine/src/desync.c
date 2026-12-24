@@ -3,7 +3,6 @@
 #include "plat.h"
 
 #include <mstcpip.h>
-#include <mswsock.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
@@ -137,9 +136,10 @@ int desync_exec(const uint8_t *buf, size_t len, const struct step *plan, int n,
 /*
  * Sending on Windows. The Android engine puts the decoy in a memory page, hands
  * the page to the kernel and then writes the real bytes into it, so that the
- * kernel's resend carries the real handshake. Windows has no vmsplice(), but
- * TransmitFile() sends straight from the file cache: a temporary file plays the
- * part of the page. ByeDPI by hufrea does the same.
+ * kernel's resend carries the real handshake. Windows has no vmsplice(), but a socket
+ * without a send buffer sends straight from the program's own memory and reads it again
+ * for a resend. TransmitFile() does the same from a file, but Windows 10 and 11 run only
+ * two of those at a time: two sites that never answer would stop all others.
  */
 
 /* TCP_INFO_v0 from mstcpip.h; older headers do not have it. */
@@ -246,47 +246,35 @@ struct win_send_ctx {
     bool fake_committed;
 };
 
-static HANDLE temp_file(void) {
-    WCHAR dir[MAX_PATH];
-    WCHAR path[MAX_PATH];
-    if (!GetTempPathW(MAX_PATH - 14, dir) || !GetTempFileNameW(dir, L"gdp", 0, path)) {
-        return INVALID_HANDLE_VALUE;
-    }
-    return CreateFileW(path, GENERIC_READ | GENERIC_WRITE | DELETE, 0, NULL, CREATE_ALWAYS,
-                       FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
-}
-
-static bool write_at_start(HANDLE h, const uint8_t *data, size_t len) {
-    DWORD n = 0;
-    return SetFilePointer(h, 0, NULL, FILE_BEGIN) == 0 &&
-           WriteFile(h, data, (DWORD)len, &n, NULL) && n == len &&
-           SetFilePointer(h, 0, NULL, FILE_BEGIN) == 0; /* TransmitFile starts from here */
-}
-
 /*
- * Windows reads the file until the server has confirmed the real bytes, so file
- * and OVERLAPPED stay until then. Closing the socket ends the wait as well.
+ * Windows reads the bytes until the server has confirmed the real ones, so they and
+ * OVERLAPPED stay until then. Closing the socket ends the wait as well.
  */
-struct decoy_file {
+struct decoy {
     OVERLAPPED ov;
-    HANDLE file;
-    struct decoy_file *next;
+    struct decoy *next;
+    uint8_t data[];
 };
-static struct decoy_file *g_decoys = NULL;
+static struct decoy *g_decoys = NULL;
 
-static void free_decoy(struct decoy_file *d) {
+static void free_decoy(struct decoy *d) {
     if (d->ov.hEvent) {
         CloseHandle(d->ov.hEvent);
-    }
-    if (d->file && d->file != INVALID_HANDLE_VALUE) {
-        CloseHandle(d->file);
     }
     free(d);
 }
 
+/* Size of the send buffer after the decoy. Once set, Windows no longer adjusts it, so it
+ * is large enough for fast uploads. */
+#define SEND_BUFFER (1024 * 1024)
+
+static bool set_send_buffer(int fd, int size) {
+    return setsockopt((SOCKET)fd, SOL_SOCKET, SO_SNDBUF, (const char *)&size, sizeof(size)) == 0;
+}
+
 void desync_collect(void) {
-    for (struct decoy_file **p = &g_decoys; *p;) {
-        struct decoy_file *d = *p;
+    for (struct decoy **p = &g_decoys; *p;) {
+        struct decoy *d = *p;
         if (HasOverlappedIoCompleted(&d->ov)) {
             *p = d->next;
             free_decoy(d);
@@ -299,44 +287,37 @@ void desync_collect(void) {
 static size_t win_send_fake(void *raw_ctx, size_t off, size_t len, uint8_t fake_ttl, bool vary,
                             const uint8_t *real_buf) {
     struct win_send_ctx *c = (struct win_send_ctx *)raw_ctx;
-    static uint8_t decoy[65536]; /* only the engine's one loop thread sends */
-    if (len == 0 || len > sizeof(decoy)) {
+    struct decoy *d = len > 0 && len <= 65536 ? calloc(1, sizeof(*d) + len) : NULL;
+    if (!d) {
         return 0;
     }
     size_t flen;
     if (c->kind == K_TLS_HELLO) {
-        flen = vary ? fake_tls_varied(decoy, sizeof(decoy), len) : fake_tls(decoy, sizeof(decoy), len);
+        flen = vary ? fake_tls_varied(d->data, len, len) : fake_tls(d->data, len, len);
     } else {
-        flen = vary ? fake_http_varied(decoy, sizeof(decoy), len) : fake_http(decoy, sizeof(decoy), len);
+        flen = vary ? fake_http_varied(d->data, len, len) : fake_http(d->data, len, len);
     }
-    if (flen != len) {
-        return 0;
-    }
-
-    struct decoy_file *d = calloc(1, sizeof(*d));
-    if (!d) {
-        return 0;
-    }
-    d->file = temp_file();
-    if (d->file == INVALID_HANDLE_VALUE || !write_at_start(d->file, decoy, len)) {
-        warn_fake_once("temporary file", GetLastError());
+    d->ov.hEvent = CreateEventW(NULL, TRUE, FALSE, NULL);
+    if (flen != len || !d->ov.hEvent) {
         free_decoy(d);
         return 0;
     }
-    d->ov.hEvent = CreateEventW(NULL, TRUE, FALSE, NULL);
-    if (!d->ov.hEvent || !set_ttl(c->fd, c->family, fake_ttl)) {
-        warn_fake_once("TTL", (unsigned long)WSAGetLastError());
+    if (!set_ttl(c->fd, c->family, fake_ttl) || !set_send_buffer(c->fd, 0)) {
+        warn_fake_once("options", (unsigned long)WSAGetLastError());
+        set_ttl(c->fd, c->family, c->orig_ttl);
         free_decoy(d);
         return 0;
     }
 
     int64_t before = bytes_out(c->fd);
-    if (!TransmitFile((SOCKET)c->fd, d->file, (DWORD)len, (DWORD)len, &d->ov, NULL,
-                      TF_USE_KERNEL_APC | TF_WRITE_BEHIND) &&
-        WSAGetLastError() != ERROR_IO_PENDING) {
-        unsigned long err = (unsigned long)WSAGetLastError();
+    WSABUF buf = {.len = (ULONG)len, .buf = (char *)d->data};
+    DWORD n = 0;
+    int rc = WSASend((SOCKET)c->fd, &buf, 1, &n, 0, &d->ov, NULL);
+    int err = rc ? WSAGetLastError() : 0;
+    set_send_buffer(c->fd, SEND_BUFFER);
+    if (rc != 0 && err != WSA_IO_PENDING) {
         set_ttl(c->fd, c->family, c->orig_ttl);
-        warn_fake_once("TransmitFile", err);
+        warn_fake_once("send", (unsigned long)err);
         free_decoy(d);
         return 0;
     }
@@ -346,12 +327,13 @@ static size_t win_send_fake(void *raw_ctx, size_t off, size_t len, uint8_t fake_
     plat_sleep_us(1000);
 
     /* From here on the bytes belong to the connection: the resend must be real. */
-    bool ok = write_at_start(d->file, real_buf + off, len);
+    memcpy(d->data, real_buf + off, len);
     set_ttl(c->fd, c->family, c->orig_ttl);
     c->fake_committed = true;
-    if (!ok) {
-        /* The server could get the decoy: end the connection, the app retries. */
-        warn_fake_once("replace", GetLastError());
+    if (rc == 0) {
+        /* Windows made its own copy, so the resend would be the decoy: end the
+         * connection, the app retries. */
+        warn_fake_once("copied", 0);
         shutdown((SOCKET)c->fd, SD_BOTH);
     }
     return len;

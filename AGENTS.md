@@ -12,6 +12,7 @@ GoodbyeDPI PC is the Windows version of [GoodbyeDPI Android](https://github.com/
 ## Code
 - Settings, defaults, modes and texts follow Android. Change a text only where it is wrong on a PC.
 - The engine: C11, no new libraries. Keep `tls.c`, `shape.c`, `quic.c`, `guard.c` and `dnsfb.c` close to Android's.
+- The decoy never goes through `TransmitFile()`: Windows 10 and 11 run two at a time, Windows Server (and GitHub's test) has no limit. Run `tests/live_decoy.py` on Windows 10 or 11 after a change in `desync.c`.
 - The app: Python 3.11+, standard library and PySide6. The window never waits: slow work goes through `Protection` or `_in_background`.
 
 ## Screens

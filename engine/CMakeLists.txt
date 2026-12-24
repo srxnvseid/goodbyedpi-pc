@@ -14,7 +14,7 @@ target_compile_definitions(core PUBLIC _WIN32_WINNT=0x0A00 UNICODE _UNICODE)
 target_compile_options(core PRIVATE -Wall -Wextra -O2 -fstack-protector-strong)
 set_source_files_properties(third_party/wepoll/wepoll.c PROPERTIES COMPILE_OPTIONS "-w")
 target_link_libraries(core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/third_party/windivert/WinDivert.lib
-    ws2_32 mswsock iphlpapi bcrypt advapi32)
+    ws2_32 iphlpapi bcrypt advapi32)
 target_link_options(core PUBLIC -static)
 
 configure_file(src/engine.rc.in engine.rc @ONLY)
