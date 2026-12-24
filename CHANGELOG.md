@@ -2,6 +2,10 @@
 
 Installers are under [Releases](https://github.com/srxnvseid/goodbyedpi-pc/releases).
 
+## 0.1.1 (2026-12-25)
+
+- The installer puts an icon on the desktop. Untick it during the installation if you do not want one
+
 ## 0.1.0 (2026-12-25)
 
 First version. Matches GoodbyeDPI Android 0.6.1.
