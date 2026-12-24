@@ -1,0 +1,15 @@
+# Changelog
+
+Installers are under [Releases](https://github.com/srxnvseid/goodbyedpi-pc/releases).
+
+## 0.1.0 (2026-12-24)
+
+First version. Matches GoodbyeDPI Android 0.6.1.
+
+- The Android app's engine, on Windows: the same modes, Auto by default, a mode remembered for each network
+- Encrypted DNS, with plain DNS as backup
+- A small window at the bottom right, an icon next to the clock, and a start with Windows
+- Programs that connect without protection
+- Updates with a checksum check, going back to an earlier version, and messages from the developer
+- Notices the original GoodbyeDPI service and asks before stopping it
+- Azerbaijani, English and Russian, with terms of use and a privacy policy

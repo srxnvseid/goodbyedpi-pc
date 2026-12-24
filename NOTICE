@@ -1,0 +1,30 @@
+GoodbyeDPI PC
+Copyright (c) 2026 Said Sarukhanov (@srxnvseid). MIT License, see LICENSE.
+
+It includes or builds on the work of the people below. Licences of everything in the
+installed app are in docs/THIRD-PARTY.md.
+
+INCLUDED
+
+WinDivert 2.2.2 (https://github.com/basil00/WinDivert)
+  Copyright (c) basil00 and contributors. Used under the GNU LGPL version 3, unchanged and as
+  separate files. Licence: engine/third_party/windivert/LICENSE
+
+wepoll 1.5.8 (https://github.com/piscisaureus/wepoll)
+  Copyright 2012-2020 Bert Belder and contributors. BSD 2-Clause.
+  Licence: engine/third_party/wepoll/LICENSE
+
+ROOT PROJECTS (ideas and presets, no code included)
+
+GoodbyeDPI (https://github.com/ValdikSS/GoodbyeDPI)
+  @ValdikSS, @EgorWeders, @eltociear, @KOLANICH, @pash7ka, @divinenickname, @AmanUllahYasir, @Sovenok-Hacker, @glvoff, @LiviaMedeiros, @binbonn, @r4sas, @RknMustDie512, @Viktor45, @VladWinner, @alisharifi76, @beatcracker, @mdashlw, @msekmfb, drogga, mohadangKim
+
+byedpi (https://github.com/hufrea/byedpi)
+  @hufrea, @dartvader316, @magras, @dovecoteescapee, @Lurker00, @lufog, @cerg2010cerg2010, @EgorKin, @eltociear, @vladiscripts, @simwin, @gxosty, @trevarj, @NullVerdict, @a-mertdincer, @daniliammo, @Trigger239, @alexax66
+
+THE ANDROID APP (the engine was ported from it)
+
+GoodbyeDPI Android (https://github.com/srxnvseid/goodbyedpi-android)
+  @srxnvseid (Said Sarukhanov). MIT License.
+  It includes hev-socks5-tunnel (https://github.com/heiher/hev-socks5-tunnel), which the PC version does not use:
+  @heiher, @WankkoRee, @nange, @heiby, @pronebird, @eGavr, @hossinasaadi, @yiguodev, @xz-dev, @Daemooon, @dovecoteescapee, @ihipop, @popsiclelmlm, @mmjvox, @simplerick-simplefun, @sskaje, @xiguagua, @yujinpan, @zheshinicheng, @bitmold, @codewithtamim, @SaeedDev94, @Plangto, @meenbeese, @OfficialKatana, @EbrahimTahernejad, @acidroper, @bazuchan, @fwx
