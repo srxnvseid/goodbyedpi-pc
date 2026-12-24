@@ -69,11 +69,6 @@
   "ru": "Доступно обновление: {0}",
   "en": "Update ready: {0}"
  },
- "update_notif_title": {
-  "az": "Yeniləmə hazırdır: GoodbyeDPI PC {0}",
-  "ru": "Доступно обновление: GoodbyeDPI PC {0}",
-  "en": "Update ready: GoodbyeDPI PC {0}"
- },
  "update_notif_body_default": {
   "az": "Yeni versiyanı yükləyib quraşdıra bilərsiniz.",
   "ru": "Новая версия готова к загрузке и установке.",
@@ -793,5 +788,55 @@
   "az": "{0} MB",
   "ru": "{0} МБ",
   "en": "{0} MB"
+ },
+ "update_downloaded_format": {
+  "az": "Quraşdırmağa hazırdır: {0}",
+  "ru": "Готово к установке: {0}",
+  "en": "Ready to install: {0}"
+ },
+ "updated_format": {
+  "az": "{0} versiyasına yeniləndi",
+  "ru": "Обновлено до {0}",
+  "en": "Updated to {0}"
+ },
+ "updated_text": {
+  "az": "Nə dəyişdiyini görmək üçün klikləyin",
+  "ru": "Нажмите, чтобы узнать, что нового",
+  "en": "Click to see what's new"
+ },
+ "report_problem": {
+  "az": "Problem bildir",
+  "ru": "Сообщить о проблеме",
+  "en": "Report a problem"
+ },
+ "share_app": {
+  "az": "Paylaş",
+  "ru": "Поделиться",
+  "en": "Share the app"
+ },
+ "share_text": {
+  "az": "GoodbyeDPI PC: bloklanmış sayt və tətbiqləri Windows-da bir düymə ilə açır. Pulsuzdur, qeydiyyat lazım deyil. {0}",
+  "ru": "GoodbyeDPI PC открывает заблокированные сайты и приложения в Windows одной кнопкой. Бесплатно, без регистрации. {0}",
+  "en": "GoodbyeDPI PC opens blocked sites and apps on Windows with one button. Free, no account. {0}"
+ },
+ "share_copied": {
+  "az": "Link kopyalandı, mesaja yapışdırın",
+  "ru": "Ссылка скопирована, вставьте её в сообщение",
+  "en": "Link copied, paste it in a message"
+ },
+ "pref_auto_download": {
+  "az": "Yeniləmələri avtomatik yüklə",
+  "ru": "Загружать обновления автоматически",
+  "en": "Download updates automatically"
+ },
+ "pref_auto_download_summary": {
+  "az": "Yeni versiya arxa planda yüklənir, sizə yalnız quraşdırmaq qalır",
+  "ru": "Новая версия загружается в фоне, останется только установить её",
+  "en": "Gets a new version in the background, so you only have to install it"
+ },
+ "install_message_ready": {
+  "az": "Fayl artıq yüklənib. Windows icazə istəyəcək, proqram bağlanıb yenidən açılacaq. Ayarlarınız qalır.",
+  "ru": "Файл уже загружен. Windows попросит разрешение, программа закроется и откроется снова. Настройки сохранятся.",
+  "en": "The file is already downloaded. Windows asks for permission, and the app closes and opens again. Your settings stay."
  }
 }

@@ -78,6 +78,13 @@ def test_download_is_checked(github, settings, memory):
     with pytest.raises(OSError):
         installer.path.write_bytes(b"other")  # locked until it runs
     installer.close()
+    github.asked.clear()
+    get().close()
+    assert github.asked == [base + "SHA256SUMS.txt"]  # the finished file is used again
+    installer.path.write_bytes(b"other")
+    get().close()
+    assert installer.path.read_bytes() == data
+    installer.path.unlink()
     stop = threading.Event()
     stop.set()
     with pytest.raises(updates.Cancelled):
@@ -106,6 +113,29 @@ def big(github, monkeypatch):
 class FakeMemory:
     def get(self, _, default=None):
         return default
+
+
+def test_a_download_ahead_is_waited_for(big, settings, memory):
+    r, u, begun, go = updates.Release("v0.2.0"), updates.Updates(settings, memory), threading.Event(), threading.Event()
+
+    def progress(*_):
+        begun.set()
+        go.wait(5)
+
+    assert not u.ready(r)
+    ahead = threading.Thread(target=u.download_ahead, args=(r, progress, threading.Event()))
+    ahead.start()
+    assert begun.wait(5)
+    stop = threading.Event()
+    stop.set()
+    with pytest.raises(updates.Cancelled):  # the person can stop waiting
+        u.download(r, lambda *_: None, stop)
+    go.set()
+    installer = u.download(r, lambda *_: None, threading.Event())
+    ahead.join(5)
+    assert installer.path.read_bytes() == big.data and len(big.parts) == updates.PARTS + 1
+    installer.close()
+    assert u.ready(r) and not u.ready(updates.Release("v0.3.0"))
 
 
 def test_parts_are_joined(big):

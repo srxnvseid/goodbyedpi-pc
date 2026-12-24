@@ -24,7 +24,7 @@ Müəllif: **[@srxnvseid](https://github.com/srxnvseid)** (Said Sarukhanov · [G
 - DNS sorğularını şifrələyir (Cloudflare və ya Google), provayder onları oxuya və ya dəyişdirə bilmir. Onlar bloklanıbsa, Yandex, Quad9 və ya OpenDNS istifadə olunur.
 - QUIC-dən (UDP 443) imtina edir ki, brauzerlər və YouTube adi HTTPS işlətsin; onu blokdan çıxarmaq mümkündür.
 - Saatın yanında, ekranın sağ altında kiçik pəncərədə işləyir və Windows ilə birlikdə başlaya bilər.
-- Yeni versiyaları və müəllifin mesajlarını göstərir.
+- Yeni versiyaları arxa planda yükləyir, quraşdırmazdan əvvəl soruşur və müəllifin mesajlarını göstərir.
 
 ## Quraşdırma
 

@@ -41,7 +41,7 @@ Check 'engine and driver' ($LASTEXITCODE -eq 0) "($LASTEXITCODE failed)"
 # The app itself, as if started with Windows: hidden, and protection on
 $data = "$env:LOCALAPPDATA\GoodbyeDPI-PC"
 New-Item -ItemType Directory $data -Force | Out-Null
-[IO.File]::WriteAllText("$data\settings.json", '{"terms": 1, "language": "en", "bypass_mode": "fast"}')
+[IO.File]::WriteAllText("$data\settings.json", '{"terms": 2, "language": "en", "bypass_mode": "fast"}')
 Start-Process "$app\GoodbyeDPI-PC.exe" --hidden
 Check 'app --hidden turns protection on' (Wait-For { (Get-Service GoodbyeDPI-PC).Status -eq 'Running' })
 Check 'internet with the app' (Test-Internet)

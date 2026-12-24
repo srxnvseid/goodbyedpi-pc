@@ -28,7 +28,7 @@ Item {
             id: words
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
             spacing: 4
-            Words { visible: notice.update; text: root.app.t.update_ready_format.replace("{0}", root.up.tag); font.weight: Font.DemiBold; Layout.fillWidth: true }
+            Words { visible: notice.update; text: root.up.title; font.weight: Font.DemiBold; Layout.fillWidth: true }
             Words {
                 text: notice.update ? root.up.text : root.app.t.blocked_warning
                 font.pixelSize: 13
@@ -41,14 +41,14 @@ Item {
                 visible: notice.update
                 Layout.topMargin: 6
                 spacing: 8
-                Pill { primary: true; text: root.app.t.update_action_update; onClicked: { root.openUpdates(); root.app.install(root.up.tag) } }
+                Pill { primary: true; text: root.up.action; onClicked: { root.openUpdates(); root.app.install(root.up.tag) } }
                 Pill { quiet: true; text: root.app.t.update_later; onClicked: root.app.dismissUpdate() }
             }
         }
     }
 
     ColumnLayout {
-        anchors { left: parent.left; right: parent.right; margins: 20; top: notice.bottom; bottom: languages.top }
+        anchors { left: parent.left; right: parent.right; margins: 20; top: notice.bottom; bottom: shortcuts.top }
         spacing: 0
         Item { Layout.fillHeight: true }
         AbstractButton {
@@ -106,6 +106,14 @@ Item {
         Item { Layout.fillHeight: true }
     }
 
+    RowLayout {
+        id: shortcuts
+        anchors { bottom: languages.top; horizontalCenter: parent.horizontalCenter; bottomMargin: 6 }
+        spacing: 4
+        Pill { quiet: true; glyph: "report"; text: root.app.t.report_problem; onClicked: root.app.openLink("issues") }
+        Pill { quiet: true; glyph: "share"; text: root.app.t.share_app; onClicked: root.app.share() }
+    }
+
     // AZ / EN / RU, as on the phone
     Rectangle {
         id: languages
@@ -160,7 +168,7 @@ Item {
         background: Rectangle { radius: 20; color: footer.hovered ? Theme.surface : "transparent"; FocusRing { radius: 22 } }
         contentItem: Words {
             id: line
-            text: footer.ready ? root.app.t.update_ready_format.replace("{0}", root.up.tag) : "GoodbyeDPI PC v" + root.app.version + " · @srxnvseid"
+            text: footer.ready ? root.up.title : "GoodbyeDPI PC v" + root.app.version + " · @srxnvseid"
             font.pixelSize: 12
             color: footer.ready ? Theme.accent : Theme.muted
             horizontalAlignment: Text.AlignHCenter

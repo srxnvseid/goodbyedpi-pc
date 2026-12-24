@@ -2,6 +2,16 @@
 
 Installers are under [Releases](https://github.com/srxnvseid/goodbyedpi-pc/releases).
 
+## 0.1.3 (2026-12-25)
+
+- New versions download in the background, and the app says **Ready to install**. Settings → Updates → **Download updates automatically** turns it off. A failed download is tried again later
+- A finished download is used again if you put off the installation
+- A message says when the app was updated
+- **Report a problem** and **Share the app** on the home screen
+- Encrypted DNS tries a second connection before plain DNS is used. Some blocked sites could get a wrong address when many lookups came at once
+- This update sets everyone's mode to **Auto**, once. You can choose another one again in Settings
+- The privacy policy now says that new versions download by themselves, so the app asks you to accept it again
+
 ## 0.1.2 (2026-12-25)
 
 - Updates download many times faster on networks where GitHub is slow: the file comes in 8 parts at once. A dropped part goes on where it stopped

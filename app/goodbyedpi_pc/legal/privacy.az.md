@@ -1,6 +1,6 @@
 # Məxfilik siyasəti
 
-Versiya 1 · 24 dekabr 2026
+Versiya 2 · 25 dekabr 2026
 
 **Qısaca:** GoodbyeDPI PC haqqınızda heç nə toplamır. Hesab, bizə məxsus server, statistika və reklam yoxdur. Trafikiniz bu kompüterdən birbaşa açdığınız sayta gedir.
 
@@ -17,7 +17,7 @@ Qoruma açıq olanda proqramın mühərrik adlanan hissəsi əlaqənin ilk mesaj
 - **Şifrəli DNS (əvvəlcədən açıqdır):** saytların ünvanı Cloudflare və ya Google-dan soruşulur. Axtardığınız saytların adını və IP ünvanınızı provayderin yerinə onlar görür. Bunu Ayarlarda söndürə bilərsiniz.
 - **Ehtiyat DNS:** bu ikisi bloklanıbsa və ya şifrəli DNS söndürülübsə, sorğular şifrəsiz olaraq seçdiyiniz serverə gedir (Yandex, Quad9 və ya OpenDNS). O cavab verməsə, Cloudflare, Google və ya şəbəkənizin öz serverinə gedir.
 - **Yoxlama saytları:** işləyən rejimi tapmaq üçün proqram bir neçə məşhur saytın ilk səhifəsini açır: YouTube, Discord, Instagram, X, Facebook, TikTok, Google, Wikipedia və Cloudflare. Onlar IP ünvanınızdan hesabsız və kukisiz bir giriş görür.
-- **GitHub:** proqram yeni versiyaları və müəllifin mesajlarını soruşur, siz istəyəndə yeniləməni yükləyir. GitHub IP ünvanınızı və proqramın versiyasını görür. Hər ikisini Ayarlarda söndürə bilərsiniz.
+- **GitHub:** proqram yeni versiyaları və müəllifin mesajlarını soruşur, yeni versiyanı əvvəlcədən yükləyir. Quraşdırmaq üçün sizin razılığınız lazımdır. GitHub IP ünvanınızı və proqramın versiyasını görür. Hamısını Ayarlarda söndürə bilərsiniz.
 
 Onların hər birinin öz məxfilik siyasəti var. Bu sorğulara sizin və ya açdığınız saytların haqqında heç nə əlavə olunmur.
 

@@ -18,6 +18,7 @@ DEFAULTS: dict[str, Any] = {
     "excluded_apps": [],
     "ipv6": True,
     "auto_update_check": True,
+    "auto_download": True,
     "announcements": True,
     "include_prereleases": False,
     "host_split": True,
@@ -69,6 +70,11 @@ class Store:
 class Settings(Store):
     def __init__(self) -> None:
         super().__init__("settings.json", DEFAULTS)
+
+    def auto_once(self) -> None:
+        """0.1.3 puts everyone on Auto, once. A mode chosen after that stays."""
+        if not self.get("auto_once", False):
+            self.set(bypass_mode="auto", auto_once=True)
 
 
 class Memory(Store):

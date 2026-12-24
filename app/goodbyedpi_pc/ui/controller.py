@@ -13,7 +13,7 @@ from .. import __version__, log, news, profiles, protect, report, service, texts
 from ..files import Memory, Settings
 from . import native
 
-TERMS = 1  # raise it when a legal text changes in a way people must agree to again
+TERMS = 2  # raise it when a legal text changes in a way people must agree to again
 LEGAL = Path(__file__).parent.parent / "legal"
 LINKS = {
     "github": "https://github.com/srxnvseid",
@@ -21,8 +21,9 @@ LINKS = {
     "source": "https://github.com/srxnvseid/goodbyedpi-pc",
     "credits": "https://github.com/srxnvseid/goodbyedpi-pc#credits",
     "releases": updates.PAGE,
+    "issues": "https://github.com/srxnvseid/goodbyedpi-pc/issues",
 }
-SWITCHES = ("encrypted_dns", "ipv6", "auto_update_check", "announcements", "include_prereleases",
+SWITCHES = ("encrypted_dns", "ipv6", "auto_update_check", "auto_download", "announcements", "include_prereleases",
             "host_split", "tlsrec", "disorder", "fake_on")
 CUSTOM_VALUES = ("host_split", "tlsrec", "disorder", "fake_on", "split_pos", "fake_ttl")
 IN_APP_REPEAT_S = 24 * 3600
@@ -39,6 +40,7 @@ class Controller(QObject):
     def __init__(self, settings=None, memory=None, protection=None):
         super().__init__()
         self.settings, self.memory = settings or Settings(), memory or Memory()
+        self.settings.auto_once()
         self._later.connect(self._run)
         self.protection = protection or protect.Protection(
             self.settings, self.memory,
@@ -54,6 +56,8 @@ class Controller(QObject):
         self._last_online = 0.0
         self._download: dict = {}
         self._cancel = threading.Event()
+        self._ahead = ""  # the version on its way in the background
+        self._cancel_ahead = threading.Event()
         self._hint = ""
         self._clock = QTimer(self, interval=1000)
         self._clock.timeout.connect(self.ticked)
@@ -69,14 +73,21 @@ class Controller(QObject):
         self._half_minute.start()
         if not self.termsAccepted:
             return
-        if hidden or self.memory.get("resume", False):
+        if hidden:
+            self.memory.set(resume=True)
+        self._resume()
+        self._tell_updated()
+        self._go_online(foreground=not hidden)
+
+    def _resume(self) -> None:
+        if self.memory.get("resume", False):
             self.memory.set(resume=False)
             self.protection.turn_on()
-        self._go_online(foreground=not hidden)
 
     def close(self) -> None:
         self._half_minute.stop()
         self._cancel.set()
+        self._cancel_ahead.set()
         self.protection.close()
 
     def _refresh(self) -> None:
@@ -120,6 +131,7 @@ class Controller(QObject):
     @Slot()
     def acceptTerms(self) -> None:
         self.settings.set(terms=TERMS, language=self._language)
+        self._resume()
         self._refresh()
         self._go_online(foreground=True)
 
@@ -255,7 +267,9 @@ class Controller(QObject):
         self.settings.set(**{key: value})
         if self.protection.state == protect.ON and (key == "bypass_mode" or key in CUSTOM_VALUES):
             self.protection.mode_changed()
-        if key in ("auto_update_check", "announcements", "include_prereleases"):
+        if key == "auto_download" and not value:
+            self._cancel_ahead.set()
+        if key in ("auto_update_check", "auto_download", "announcements", "include_prereleases"):
             self._last_online = 0.0
             self._go_online(foreground=True)
         self._refresh()
@@ -301,6 +315,11 @@ class Controller(QObject):
         QGuiApplication.clipboard().setText(text)
         self.said.emit(self._t["copied"])
 
+    @Slot()
+    def share(self) -> None:
+        QGuiApplication.clipboard().setText(self.text("share_text", updates.PAGE + "/latest"))
+        self.said.emit(self._t["share_copied"])
+
     @Slot(str)
     def openLink(self, which: str) -> None:
         self.openUrl(LINKS[which])
@@ -321,8 +340,11 @@ class Controller(QObject):
         """The update that is ready, for the banner and the footer."""
         newest = self._updates.newest()
         if not newest:
-            return {"tag": "", "banner": False, "text": ""}
-        return {"tag": newest.tag, "banner": newest.tag != self.memory.get("dismissed_tag", ""),
+            return {"tag": "", "banner": False, "text": "", "ready": False, "title": "", "action": ""}
+        ready = self._updates.ready(newest)
+        return {"tag": newest.tag, "banner": newest.tag != self.memory.get("dismissed_tag", ""), "ready": ready,
+                "title": self.text("update_downloaded_format" if ready else "update_ready_format", newest.tag),
+                "action": self._t["install_ok" if ready else "update_action_update"],
                 "text": updates.first_line(newest.notes) or self._t["update_notif_body_default"]}
 
     @Slot()
@@ -412,7 +434,9 @@ class Controller(QObject):
         if not updates.can_install():
             self.openUrl(f"{updates.PAGE}/tag/{tag}")
         else:
-            self._ask("install", self.text("install_title", tag), self._t["install_message"],
+            ready = tag == self.update["tag"] and self.update["ready"]
+            self._ask("install", self.text("install_title", tag),
+                      self._t["install_message_ready" if ready else "install_message"],
                       self._t["install_ok"], self._t["cancel"], tag=tag)
 
     @Slot()
@@ -426,19 +450,15 @@ class Controller(QObject):
         if not updates.can_install():
             self.openUrl(release.page)
             return
+        if self._ahead and self._ahead != tag:
+            self._cancel_ahead.set()  # another version was chosen
         self._cancel.clear()
-        self._hint, last = "", [0.0]
-
-        def progress(size: int, total: int) -> None:
-            now = time.monotonic()
-            if now - last[0] > 0.1:
-                last[0] = now
-                self._later.emit(lambda: self._set_download(tag, size, total))
+        self._hint = ""
 
         def work() -> None:
             hint, installer = "", None
             try:
-                installer = self._updates.download(release, progress, self._cancel)
+                installer = self._updates.download(release, self._progress(tag), self._cancel)
                 self.memory.set(resume=self.protection.state == protect.ON)
                 if installer.run():
                     self._later.emit(self.quitting.emit)
@@ -459,10 +479,56 @@ class Controller(QObject):
         self._set_download(tag, 0, release.size)
         self._in_background(work)
 
+    def _progress(self, tag: str):
+        """Shown while the person waits for this version, also when it had started in the background."""
+        last = [0.0]
+
+        def show(size: int, total: int) -> None:
+            if self._download.get("tag") == tag:
+                self._set_download(tag, size, total)
+
+        def progress(size: int, total: int) -> None:
+            now = time.monotonic()
+            if now - last[0] > 0.1:
+                last[0] = now
+                self._later.emit(lambda: show(size, total))
+
+        return progress
+
+    def _download_ahead(self) -> None:
+        """Fetch a new version before telling about it, so that only the installation is left."""
+        newest, now = self._updates.newest(), time.time()
+        if (not newest or self._ahead or self._download or not updates.can_install() or self._updates.ready(newest)
+                or not (self.settings.get("auto_update_check") and self.settings.get("auto_download"))):
+            return
+        if (newest.tag == self.memory.get("ahead_tag", "")
+                and not updates.is_due(now, self.memory.get("ahead_at", 0.0), updates.DOWNLOAD_AGAIN_S)):
+            return
+        self.memory.set(ahead_tag=newest.tag, ahead_at=now)
+        self._ahead = newest.tag
+        self._cancel_ahead = cancelled = threading.Event()
+
+        def done() -> None:
+            self._ahead = ""
+            self._tell()
+
+        def work() -> None:
+            try:
+                self._updates.download_ahead(newest, self._progress(newest.tag), cancelled)
+                log.add("an update was downloaded")
+            except updates.Cancelled:
+                pass
+            except (updates.UpdateError, OSError) as exc:
+                log.add(f"an update was not downloaded: {getattr(exc, 'what', type(exc).__name__)}")
+            finally:
+                self._later.emit(done)
+
+        self._in_background(work)
+
     def _set_download(self, tag: str, size: int, total: int) -> None:
         share = size / total if total else 0
         self._download = {
-            "title": self.text("downloading_format", tag), "share": share,
+            "tag": tag, "title": self.text("downloading_format", tag), "share": share,
             "text": self.text("download_progress_format", int(share * 100), self._size(size), self._size(total))}
         self._refresh()
 
@@ -477,8 +543,8 @@ class Controller(QObject):
         """What is current now, so nothing old piles up."""
         out = []
         if tag := self.update["tag"]:
-            out.append({"kind": "update", "title": self.text("update_ready_format", tag),
-                        "text": self.update["text"], "action": self._t["update_action_update"], "url": ""})
+            out.append({"kind": "update", "title": self.update["title"],
+                        "text": self.update["text"], "action": self.update["action"], "url": ""})
         if m := self._news.message(self._language):
             out.append({"kind": "news", "title": m.title, "text": m.text,
                         "action": self._t["news_open"] if m.url else "", "url": m.url})
@@ -533,14 +599,27 @@ class Controller(QObject):
 
     def _after_online(self) -> None:
         self._online_busy = False
+        self._download_ahead()
+        self._tell()
+
+    def _tell_updated(self) -> None:
+        before = self.memory.get("seen_version", "")
+        if before != __version__:
+            self.memory.set(seen_version=__version__)
+            if before and updates.is_newer(__version__, before):
+                self.notify.emit(self.text("updated_format", f"GoodbyeDPI PC v{__version__}"),
+                                 self._t["updated_text"], "updates")
+
+    def _tell(self) -> None:
         self._refresh()
         self._show_in_app()
         if not native.notifications_allowed():
             return
         tag = self.update["tag"]
-        if tag and not self._shown and tag != self.memory.get("notified_tag", ""):
+        if tag and not self._ahead and not self._shown and tag != self.memory.get("notified_tag", ""):
             self.memory.set(notified_tag=tag)
-            self.notify.emit(self.text("update_notif_title", tag), self.update["text"], "updates")
+            title = "update_downloaded_format" if self.update["ready"] else "update_ready_format"
+            self.notify.emit(self.text(title, f"GoodbyeDPI PC {tag}"), self.update["text"], "updates")
         if m := self._news.unshown(self._language):
             self._news.mark_shown(m)
             self.notify.emit(m.title, m.text, m.url)
@@ -554,11 +633,11 @@ class Controller(QObject):
             self._ask("news", m.title, m.text, self._t["news_open"] if m.url else "", self._t["close"], url=m.url)
             return
         tag, now = self.update["tag"], time.time()
-        if tag and (tag != self.memory.get("in_app_tag", "")
+        if tag and not self._ahead and (tag != self.memory.get("in_app_tag", "")
                     or updates.is_due(now, self.memory.get("in_app_at", 0.0), IN_APP_REPEAT_S)):
             self.memory.set(in_app_tag=tag, in_app_at=now)
-            self._ask("install", self.text("update_ready_format", tag), self.update["text"],
-                      self._t["update_action_update"], self._t["update_later"], tag=tag)
+            self._ask("install", self.update["title"], self.update["text"],
+                      self.update["action"], self._t["update_later"], tag=tag)
 
     @staticmethod
     def _in_background(work) -> None:

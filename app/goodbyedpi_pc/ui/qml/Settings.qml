@@ -32,6 +32,7 @@ Scroller {
     Section { text: root.t.pref_updates }
     Row { title: root.t.pref_updates_open; detail: "v" + root.app.version + " · " + (root.app.update.tag ? root.t.update_available_format.replace("{0}", root.app.update.tag) : root.t.status_up_to_date); arrow: true; onClicked: root.open("updates") }
     Switch { key: "auto_update_check"; title: root.t.pref_auto_update; detail: root.t.pref_auto_update_summary }
+    Switch { key: "auto_download"; detail: root.t.pref_auto_download_summary }
     Switch { key: "announcements"; title: root.t.pref_news; detail: root.t.pref_news_summary }
     Switch { key: "include_prereleases"; title: root.t.pref_prereleases; detail: root.t.pref_prereleases_summary }
 

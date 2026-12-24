@@ -24,7 +24,7 @@ By **[@srxnvseid](https://github.com/srxnvseid)** (Said Sarukhanov · [GitHub](h
 - Encrypts DNS lookups (Cloudflare or Google), so the provider cannot read or fake them. If those are blocked, it uses Yandex, Quad9 or OpenDNS on ports that networks rarely intercept, with backup servers.
 - Refuses QUIC (UDP port 443), so browsers and YouTube use normal HTTPS, which can be unblocked.
 - Sits next to the clock, in a small window at the bottom right, and can start with Windows.
-- Shows new versions and messages from the developer.
+- Downloads new versions in the background, asks before installing them, and shows messages from the developer.
 
 ## Install
 

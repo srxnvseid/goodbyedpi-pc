@@ -1,6 +1,6 @@
 # Privacy policy
 
-Version 1 · 24 December 2026
+Version 2 · 25 December 2026
 
 **In short:** GoodbyeDPI PC collects nothing about you. There is no account, no server of ours, no statistics and no advertising. Your traffic goes straight from this computer to the site you open.
 
@@ -17,7 +17,7 @@ While protection is on, a part of the app called the engine changes how the firs
 - **Encrypted DNS (on by default):** the addresses of sites are looked up at Cloudflare or Google. They see the names of the sites you look up and your IP address, instead of your provider. You can turn this off in Settings.
 - **Backup DNS:** if those two are blocked, or encrypted DNS is off, lookups go without encryption to the server you choose (Yandex, Quad9 or OpenDNS). If it does not answer, they go to Cloudflare, Google or your network's own server.
 - **Test sites:** to find the mode that works, the app opens the first page of a few well-known sites: YouTube, Discord, Instagram, X, Facebook, TikTok, Google, Wikipedia and Cloudflare. They see a visit from your IP address, without any account or cookie.
-- **GitHub:** the app asks for new versions and for messages from the developer, and downloads an update when you say so. GitHub sees your IP address and the version of the app. You can turn both off in Settings.
+- **GitHub:** the app asks for new versions and for messages from the developer, and downloads a new version in advance. It is only installed when you say so. GitHub sees your IP address and the version of the app. You can turn all of this off in Settings.
 
 Each of them has its own privacy policy. Nothing about you or the sites you open is added to these requests.
 

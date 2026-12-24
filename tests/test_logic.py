@@ -20,6 +20,15 @@ def test_settings_survive_a_restart_and_a_damaged_file(settings, home):
     assert Settings().get("bypass_mode") == "auto"
 
 
+def test_everyone_is_put_on_auto_once(settings):
+    settings.set(bypass_mode="fast")
+    settings.auto_once()
+    assert Settings().get("bypass_mode") == "auto"
+    settings.set(bypass_mode="fast")
+    Settings().auto_once()
+    assert Settings().get("bypass_mode") == "fast"
+
+
 def test_presets(settings):
     def steps(p):
         return p.fake_on, p.disorder, p.tlsrec, p.host_split, p.vary

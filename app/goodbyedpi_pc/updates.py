@@ -32,6 +32,7 @@ BACKGROUND_S = 15 * 60  # without protection
 PROTECTED_S = 5 * 60  # while protection is on
 FULL_CHECK_S = 12 * 3600
 FOREGROUND_S = 60
+DOWNLOAD_AGAIN_S = 30 * 60  # after a download in the background that failed
 
 _VERSION = re.compile(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?")
 
@@ -249,7 +250,7 @@ class Updates:
 
     def __init__(self, settings, memory):
         self.settings, self.memory = settings, memory
-        self._lock = threading.Lock()
+        self._lock, self._file = threading.Lock(), threading.Lock()
         self.error = ""
         try:
             self._known = [Release(**r) for r in memory.get("releases", [])]
@@ -308,11 +309,27 @@ class Updates:
         if not self.error:
             self.memory.set(checked_at=now)
 
+    def ready(self, release: Release) -> bool:
+        """Downloaded earlier. The file is checked again before it runs."""
+        return self.memory.get("ready_tag", "") == release.tag and (app_home() / "updates" / release.file).exists()
+
+    def download_ahead(self, release: Release, progress, cancelled: threading.Event) -> None:
+        self.download(release, progress, cancelled).close()
+        self.memory.set(ready_tag=release.tag)
+
     def download(self, release: Release, progress, cancelled: threading.Event) -> "Installer":
+        """One at a time: waits for a download in the background, and then uses its file."""
+        while not self._file.acquire(timeout=0.1):
+            if cancelled.is_set():
+                raise Cancelled
+        try:
+            return self._download(release, progress, cancelled)
+        finally:
+            self._file.release()
+
+    def _download(self, release: Release, progress, cancelled: threading.Event) -> "Installer":
         folder = app_home() / "updates"
         folder.mkdir(parents=True, exist_ok=True)
-        for old in folder.glob("GoodbyeDPI-PC-Setup-*"):
-            old.unlink(missing_ok=True)
         target = folder / release.file
         try:
             with net.open_url(release.asset(CHECKSUMS), timeout=30) as response:
@@ -324,6 +341,13 @@ class Updates:
             raise UpdateError("error_network") from exc
         if not expected:
             raise UpdateError("sha_missing")
+        if target.exists():
+            try:
+                return Installer(target, expected)
+            except UpdateError:
+                pass  # not the published file: download it again
+        for old in folder.glob("GoodbyeDPI-PC-Setup-*"):
+            old.unlink(missing_ok=True)
         try:
             _fetch(release.asset(release.file), target, progress, cancelled)
             return Installer(target, expected)

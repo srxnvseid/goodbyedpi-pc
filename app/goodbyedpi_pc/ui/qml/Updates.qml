@@ -36,7 +36,7 @@ Scroller {
             id: callout
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 }
             spacing: 6
-            Words { text: root.downloading ? root.v.download.title : root.t.update_ready_format.replace("{0}", root.up.tag); font.weight: Font.DemiBold; Layout.fillWidth: true }
+            Words { text: root.downloading ? root.v.download.title : root.up.title; font.weight: Font.DemiBold; Layout.fillWidth: true }
             Words { visible: !root.downloading; text: root.up.text; font.pixelSize: 13; color: Theme.secondary; maximumLineCount: 3; elide: Text.ElideRight; Layout.fillWidth: true }
             Rectangle {
                 visible: root.downloading
@@ -48,7 +48,7 @@ Scroller {
                 Rectangle { height: 4; radius: 2; width: parent.width * (root.v.download.share ?? 0); color: Theme.accent }
             }
             Words { visible: root.downloading; text: root.v.download.text ?? ""; font.pixelSize: 12; font.features: ({ "tnum": 1 }); color: Theme.secondary; Layout.fillWidth: true }
-            Pill { visible: !root.downloading; primary: true; text: root.t.update_download_install; Layout.topMargin: 4; onClicked: root.app.install(root.up.tag) }
+            Pill { visible: !root.downloading; primary: true; text: root.up.ready ? root.t.install_ok : root.t.update_download_install; Layout.topMargin: 4; onClicked: root.app.install(root.up.tag) }
             Pill { visible: root.downloading; text: root.t.cancel; Layout.topMargin: 4; onClicked: root.app.cancelDownload() }
         }
     }
